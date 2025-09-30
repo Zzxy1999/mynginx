@@ -1,0 +1,51 @@
+# 编译产物
+nginx-1.20.2/objs/
+openssl-OpenSSL_1_1_1h/.openssl_built
+openssl-OpenSSL_1_1_1h/.openssl/
+openssl-OpenSSL_1_1_1h/configdata.pm
+
+# OpenSSL 编译文件
+openssl-OpenSSL_1_1_1h/**/*.o
+openssl-OpenSSL_1_1_1h/**/*.d
+openssl-OpenSSL_1_1_1h/**/*.s
+openssl-OpenSSL_1_1_1h/**/*.a
+openssl-OpenSSL_1_1_1h/**/*.pc
+openssl-OpenSSL_1_1_1h/**/buildtest_*
+openssl-OpenSSL_1_1_1h/test/**/*test
+openssl-OpenSSL_1_1_1h/fuzz/*-test
+openssl-OpenSSL_1_1_1h/include/crypto/
+openssl-OpenSSL_1_1_1h/include/openssl/opensslconf.h
+openssl-OpenSSL_1_1_1h/tools/c_rehash
+openssl-OpenSSL_1_1_1h/util/shlib_wrap.sh
+openssl-OpenSSL_1_1_1h/apps/CA.pl
+openssl-OpenSSL_1_1_1h/apps/openssl
+openssl-OpenSSL_1_1_1h/apps/progs.h
+openssl-OpenSSL_1_1_1h/apps/tsget.pl
+openssl-OpenSSL_1_1_1h/crypto/buildinf.h
+openssl-OpenSSL_1_1_1h/test/rsa_complex
+openssl-OpenSSL_1_1_1h/test/ssltest_old
+openssl-OpenSSL_1_1_1h/test/v3ext
+openssl-OpenSSL_1_1_1h/test/versions
+openssl-OpenSSL_1_1_1h/test/x509aux
+
+# OpenSSL build 目录
+openssl-build/
+
+# nginx二进制文件
+nginx
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+*.tmp
+*.pid
+
+# VS Code
+.vscode/browse.vc.db*
+.vscode/ipch/
+
+# 备份文件
+*.bak
+*~
