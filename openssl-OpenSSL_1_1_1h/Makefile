@@ -27,13 +27,13 @@ LIBS=apps/libapps.a libcrypto.a libssl.a test/libtestutil.a
 SHLIBS=
 SHLIB_INFO=";" ";" ";" ";"
 ENGINES=
-PROGRAMS=apps/openssl fuzz/asn1-test fuzz/asn1parse-test fuzz/bignum-test fuzz/bndiv-test fuzz/client-test fuzz/cms-test fuzz/conf-test fuzz/crl-test fuzz/ct-test fuzz/server-test fuzz/x509-test test/aborttest test/afalgtest test/asn1_decode_test test/asn1_encode_test test/asn1_internal_test test/asn1_string_table_test test/asn1_time_test test/asynciotest test/asynctest test/bad_dtls_test test/bftest test/bio_callback_test test/bio_enc_test test/bio_memleak_test test/bioprinttest test/bntest test/buildtest_c_aes test/buildtest_c_asn1 test/buildtest_c_asn1t test/buildtest_c_async test/buildtest_c_bio test/buildtest_c_blowfish test/buildtest_c_bn test/buildtest_c_buffer test/buildtest_c_camellia test/buildtest_c_cast test/buildtest_c_cmac test/buildtest_c_cms test/buildtest_c_comp test/buildtest_c_conf test/buildtest_c_conf_api test/buildtest_c_crypto test/buildtest_c_ct test/buildtest_c_des test/buildtest_c_dh test/buildtest_c_dsa test/buildtest_c_dtls1 test/buildtest_c_e_os2 test/buildtest_c_ebcdic test/buildtest_c_ec test/buildtest_c_ecdh test/buildtest_c_ecdsa test/buildtest_c_engine test/buildtest_c_evp test/buildtest_c_hmac test/buildtest_c_idea test/buildtest_c_kdf test/buildtest_c_lhash test/buildtest_c_md4 test/buildtest_c_md5 test/buildtest_c_mdc2 test/buildtest_c_modes test/buildtest_c_obj_mac test/buildtest_c_objects test/buildtest_c_ocsp test/buildtest_c_opensslv test/buildtest_c_ossl_typ test/buildtest_c_pem test/buildtest_c_pem2 test/buildtest_c_pkcs12 test/buildtest_c_pkcs7 test/buildtest_c_rand test/buildtest_c_rand_drbg test/buildtest_c_rc2 test/buildtest_c_rc4 test/buildtest_c_ripemd test/buildtest_c_rsa test/buildtest_c_safestack test/buildtest_c_seed test/buildtest_c_sha test/buildtest_c_srp test/buildtest_c_srtp test/buildtest_c_ssl test/buildtest_c_ssl2 test/buildtest_c_stack test/buildtest_c_store test/buildtest_c_symhacks test/buildtest_c_tls1 test/buildtest_c_ts test/buildtest_c_txt_db test/buildtest_c_ui test/buildtest_c_whrlpool test/buildtest_c_x509 test/buildtest_c_x509_vfy test/buildtest_c_x509v3 test/casttest test/chacha_internal_test test/cipher_overhead_test test/cipherbytes_test test/cipherlist_test test/ciphername_test test/clienthellotest test/cmactest test/cmsapitest test/conf_include_test test/constant_time_test test/crltest test/ct_test test/ctype_internal_test test/curve448_internal_test test/d2i_test test/danetest test/destest test/dhtest test/drbg_cavs_test test/drbgtest test/dsa_no_digest_size_test test/dsatest test/dtls_mtu_test test/dtlstest test/dtlsv1listentest test/ec_internal_test test/ecdsatest test/ecstresstest test/ectest test/enginetest test/errtest test/evp_extra_test test/evp_test test/exdatatest test/exptest test/fatalerrtest test/gmdifftest test/gosttest test/hmactest test/ideatest test/igetest test/lhash_test test/md2test test/mdc2_internal_test test/mdc2test test/memleaktest test/modes_internal_test test/ocspapitest test/packettest test/pbelutest test/pemtest test/pkey_meth_kdf_test test/pkey_meth_test test/poly1305_internal_test test/rc2test test/rc4test test/rc5test test/rdrand_sanitytest test/recordlentest test/rsa_complex test/rsa_mp_test test/rsa_test test/sanitytest test/secmemtest test/servername_test test/siphash_internal_test test/sm2_internal_test test/sm4_internal_test test/srptest test/ssl_cert_table_internal_test test/ssl_ctx_test test/ssl_test test/ssl_test_ctx_test test/sslapitest test/sslbuffertest test/sslcorrupttest test/ssltest_old test/stack_test test/sysdefaulttest test/test_test test/threadstest test/time_offset_test test/tls13ccstest test/tls13encryptiontest test/uitest test/v3ext test/v3nametest test/verify_extra_test test/versions test/wpackettest test/x509_check_cert_pkey_test test/x509_dup_cert_test test/x509_internal_test test/x509_time_test test/x509aux
+PROGRAMS=apps/openssl fuzz/asn1-test fuzz/asn1parse-test fuzz/bignum-test fuzz/bndiv-test fuzz/client-test fuzz/cms-test fuzz/conf-test fuzz/crl-test fuzz/ct-test fuzz/server-test fuzz/x509-test test/aborttest test/afalgtest test/asn1_decode_test test/asn1_encode_test test/asn1_internal_test test/asn1_string_table_test test/asn1_time_test test/asynciotest test/asynctest test/bad_dtls_test test/bftest test/bio_callback_test test/bio_enc_test test/bio_memleak_test test/bioprinttest test/bntest test/buildtest_c_aes test/buildtest_c_asn1 test/buildtest_c_asn1t test/buildtest_c_async test/buildtest_c_bio test/buildtest_c_blowfish test/buildtest_c_bn test/buildtest_c_buffer test/buildtest_c_camellia test/buildtest_c_cast test/buildtest_c_cmac test/buildtest_c_cms test/buildtest_c_comp test/buildtest_c_conf test/buildtest_c_conf_api test/buildtest_c_crypto test/buildtest_c_ct test/buildtest_c_des test/buildtest_c_dh test/buildtest_c_dsa test/buildtest_c_dtls1 test/buildtest_c_e_os2 test/buildtest_c_ebcdic test/buildtest_c_ec test/buildtest_c_ecdh test/buildtest_c_ecdsa test/buildtest_c_engine test/buildtest_c_evp test/buildtest_c_hmac test/buildtest_c_idea test/buildtest_c_jafp test/buildtest_c_kdf test/buildtest_c_lhash test/buildtest_c_md4 test/buildtest_c_md5 test/buildtest_c_mdc2 test/buildtest_c_modes test/buildtest_c_obj_mac test/buildtest_c_objects test/buildtest_c_ocsp test/buildtest_c_opensslv test/buildtest_c_ossl_typ test/buildtest_c_pem test/buildtest_c_pem2 test/buildtest_c_pkcs12 test/buildtest_c_pkcs7 test/buildtest_c_rand test/buildtest_c_rand_drbg test/buildtest_c_rc2 test/buildtest_c_rc4 test/buildtest_c_ripemd test/buildtest_c_rsa test/buildtest_c_safestack test/buildtest_c_seed test/buildtest_c_sha test/buildtest_c_srp test/buildtest_c_srtp test/buildtest_c_ssl test/buildtest_c_ssl2 test/buildtest_c_stack test/buildtest_c_store test/buildtest_c_symhacks test/buildtest_c_tls1 test/buildtest_c_ts test/buildtest_c_txt_db test/buildtest_c_ui test/buildtest_c_whrlpool test/buildtest_c_x509 test/buildtest_c_x509_vfy test/buildtest_c_x509v3 test/casttest test/chacha_internal_test test/cipher_overhead_test test/cipherbytes_test test/cipherlist_test test/ciphername_test test/clienthellotest test/cmactest test/cmsapitest test/conf_include_test test/constant_time_test test/crltest test/ct_test test/ctype_internal_test test/curve448_internal_test test/d2i_test test/danetest test/destest test/dhtest test/drbg_cavs_test test/drbgtest test/dsa_no_digest_size_test test/dsatest test/dtls_mtu_test test/dtlstest test/dtlsv1listentest test/ec_internal_test test/ecdsatest test/ecstresstest test/ectest test/enginetest test/errtest test/evp_extra_test test/evp_test test/exdatatest test/exptest test/fatalerrtest test/gmdifftest test/gosttest test/hmactest test/ideatest test/igetest test/lhash_test test/md2test test/mdc2_internal_test test/mdc2test test/memleaktest test/modes_internal_test test/ocspapitest test/packettest test/pbelutest test/pemtest test/pkey_meth_kdf_test test/pkey_meth_test test/poly1305_internal_test test/rc2test test/rc4test test/rc5test test/rdrand_sanitytest test/recordlentest test/rsa_complex test/rsa_mp_test test/rsa_test test/sanitytest test/secmemtest test/servername_test test/siphash_internal_test test/sm2_internal_test test/sm4_internal_test test/srptest test/ssl_cert_table_internal_test test/ssl_ctx_test test/ssl_test test/ssl_test_ctx_test test/sslapitest test/sslbuffertest test/sslcorrupttest test/ssltest_old test/stack_test test/sysdefaulttest test/test_test test/threadstest test/time_offset_test test/tls13ccstest test/tls13encryptiontest test/uitest test/v3ext test/v3nametest test/verify_extra_test test/versions test/wpackettest test/x509_check_cert_pkey_test test/x509_dup_cert_test test/x509_internal_test test/x509_time_test test/x509aux
 SCRIPTS=apps/CA.pl apps/tsget.pl tools/c_rehash util/shlib_wrap.sh
 
-DEPS=crypto/pem/pem_pkey.d test/buildtest_conf.d crypto/sm2/sm2_pmeth.d crypto/ec/ec_pmeth.d crypto/ec/curve448/curve448_tables.d apps/sess_id.d apps/engine.d crypto/async/async_wait.d crypto/engine/eng_openssl.d crypto/threads_none.d test/gmdifftest.d test/asynciotest.d crypto/asn1/a_verify.d ssl/ssl_utst.d crypto/bn/bn_exp.d apps/asn1pars.d crypto/dh/dh_ameth.d test/buildtest_bn.d crypto/conf/conf_mall.d crypto/bio/bss_bio.d crypto/asn1/tasn_utl.d crypto/asn1/nsseq.d crypto/engine/tb_rsa.d crypto/asn1/a_object.d test/sm2_internal_test.d crypto/x509v3/v3_ia5.d crypto/engine/eng_init.d test/sslbuffertest.d crypto/modes/ctr128.d crypto/ts/ts_rsp_print.d crypto/ec/ecp_nistz256.d crypto/evp/names.d crypto/evp/e_aes_cbc_hmac_sha256.d crypto/blake2/blake2b.d crypto/bn/bn_gcd.d test/testutil/basic_output.d apps/s_client.d crypto/poly1305/poly1305_pmeth.d apps/dhparam.d crypto/x509/x509_ext.d crypto/asn1/asn_mime.d crypto/dso/dso_lib.d test/pemtest.d crypto/x509/t_crl.d crypto/evp/pmeth_fn.d crypto/asn1/x_info.d crypto/camellia/cmll_ofb.d crypto/kdf/scrypt.d fuzz/asn1parse.d test/ssltestlib.d crypto/asn1/tasn_enc.d test/packettest.d crypto/evp/p_lib.d test/ssl_test_ctx_test.d crypto/dsa/dsa_ameth.d crypto/dsa/dsa_ossl.d crypto/bio/bio_lib.d test/buildtest_x509_vfy.d test/buildtest_stack.d crypto/x509/x509_r2x.d crypto/evp/e_seed.d crypto/dsa/dsa_key.d crypto/pkcs12/p12_init.d crypto/threads_pthread.d crypto/aes/aes_cfb.d crypto/bn/bn_rand.d test/siphash_internal_test.d test/handshake_helper.d crypto/bio/bf_nbio.d crypto/des/pcbc_enc.d test/md2test.d crypto/asn1/f_string.d crypto/idea/i_cfb64.d test/testutil/testutil_init.d crypto/bn/bn_kron.d crypto/bio/bio_err.d crypto/evp/c_alld.d crypto/asn1/a_utf8.d crypto/stack/stack.d crypto/asn1/a_d2i_fp.d test/asn1_string_table_test.d crypto/bio/bss_acpt.d crypto/ec/ecdsa_ossl.d crypto/o_time.d crypto/bn/rsaz_exp.d crypto/dso/dso_err.d test/errtest.d test/buildtest_whrlpool.d crypto/err/err_all.d test/evp_test.d test/x509_internal_test.d test/pkey_meth_kdf_test.d test/buildtest_e_os2.d crypto/asn1/a_dup.d crypto/asn1/x_sig.d crypto/ocsp/ocsp_prn.d test/buildtest_cms.d crypto/ec/ec_kmeth.d crypto/x509/x_req.d crypto/bn/bn_sqrt.d crypto/bio/bio_meth.d crypto/rc2/rc2ofb64.d ssl/ssl_conf.d crypto/ocsp/ocsp_asn.d crypto/evp/e_cast.d crypto/x509v3/pcy_node.d crypto/asn1/a_gentm.d test/drbg_cavs_data.d test/buildtest_dtls1.d test/ssl_test_ctx.d crypto/ec/ecp_mont.d crypto/pkcs12/p12_npas.d crypto/ct/ct_vfy.d crypto/comp/c_zlib.d crypto/sha/sha1dgst.d apps/version.d test/ctype_internal_test.d crypto/bn/bn_recp.d test/testutil/random.d crypto/pkcs7/pk7_mime.d crypto/des/cbc_enc.d crypto/asn1/i2d_pr.d crypto/hmac/hmac.d crypto/asn1/a_strex.d test/curve448_internal_test.d fuzz/bndiv.d fuzz/crl.d ssl/statem/statem_clnt.d test/clienthellotest.d crypto/x509/x509_v3.d crypto/x509v3/v3_enum.d crypto/ts/ts_asn1.d crypto/hmac/hm_pmeth.d ssl/ssl_mcnf.d crypto/x509v3/v3_int.d fuzz/ct.d crypto/camellia/cmll_misc.d crypto/modes/cbc128.d crypto/bio/bio_cb.d test/buildtest_lhash.d crypto/ec/ec_mult.d crypto/x509v3/v3_pmaps.d crypto/pkcs7/pkcs7err.d ssl/ssl_sess.d test/buildtest_md4.d crypto/ts/ts_rsp_sign.d crypto/pkcs12/p12_key.d crypto/idea/i_ecb.d crypto/conf/conf_mod.d crypto/comp/comp_err.d crypto/rsa/rsa_pmeth.d crypto/rsa/rsa_gen.d crypto/pem/pem_all.d crypto/o_dir.d crypto/x509v3/v3_crld.d crypto/engine/eng_pkey.d crypto/evp/e_sm4.d test/buildtest_ec.d crypto/ec/ecdh_ossl.d crypto/ripemd/rmd_one.d crypto/bio/bss_null.d crypto/asn1/tasn_prn.d apps/dgst.d engines/e_afalg.d test/buildtest_crypto.d crypto/o_fopen.d apps/genrsa.d test/dtls_mtu_test.d test/bioprinttest.d crypto/dh/dh_key.d crypto/err/err.d test/buildtest_seed.d crypto/engine/eng_dyn.d crypto/cms/cms_io.d test/tls13ccstest.d crypto/poly1305/poly1305_ameth.d test/versions.d crypto/x509v3/v3_extku.d crypto/ec/ecdsa_sign.d crypto/rsa/rsa_x931g.d crypto/asn1/tasn_new.d crypto/idea/i_ofb64.d test/buildtest_x509.d test/buildtest_rc4.d apps/ecparam.d test/buildtest_des.d test/buildtest_md5.d ssl/record/ssl3_record.d test/asn1_time_test.d crypto/des/cfb64ede.d crypto/ec/ecp_nistp224.d crypto/engine/tb_eckey.d crypto/txt_db/txt_db.d crypto/evp/e_null.d crypto/ec/ec_asn1.d test/buildtest_srtp.d crypto/rsa/rsa_none.d crypto/engine/eng_fat.d crypto/pem/pem_oth.d apps/ocsp.d crypto/bn/bn_print.d crypto/ui/ui_util.d crypto/engine/eng_list.d test/buildtest_sha.d test/buildtest_pem.d crypto/dh/dh_lib.d crypto/evp/evp_pbe.d crypto/asn1/bio_asn1.d crypto/evp/e_rc4.d test/sanitytest.d apps/pkeyutl.d test/buildtest_ecdsa.d apps/s_socket.d test/buildtest_bio.d crypto/aes/aes_misc.d apps/prime.d crypto/rc2/rc2cfb64.d fuzz/test-corpus.d crypto/des/ecb3_enc.d crypto/seed/seed_ecb.d crypto/evp/m_wp.d apps/crl.d test/rc5test.d test/buildtest_kdf.d test/buildtest_ossl_typ.d crypto/x509/x509_vpm.d test/buildtest_buffer.d crypto/cast/c_enc.d crypto/asn1/a_type.d crypto/engine/tb_asnmth.d crypto/bn/bn_srp.d crypto/evp/p_enc.d test/buildtest_modes.d crypto/ts/ts_rsp_utils.d crypto/x509/by_file.d crypto/bn/bn_dh.d crypto/asn1/x_spki.d crypto/ec/ec_check.d crypto/bn/bn_add.d crypto/ec/ec_err.d test/buildtest_rc2.d crypto/pem/pem_x509.d crypto/pkcs12/p12_crpt.d crypto/async/async_err.d test/buildtest_cast.d fuzz/client.d apps/verify.d crypto/lhash/lh_stats.d crypto/ocsp/v3_ocsp.d crypto/asn1/x_int64.d crypto/ec/ec_curve.d test/destest.d crypto/async/async.d crypto/ct/ct_sct_ctx.d crypto/rsa/rsa_mp.d crypto/store/store_init.d crypto/ocsp/ocsp_srv.d ssl/record/rec_layer_d1.d test/ectest.d crypto/engine/eng_table.d test/ecdsatest.d crypto/sm2/sm2_sign.d crypto/asn1/asn1_item_list.d crypto/ec/ecp_nistp521.d test/mdc2_internal_test.d crypto/dh/dh_rfc7919.d crypto/conf/conf_ssl.d apps/s_time.d crypto/evp/encode.d crypto/pem/pem_info.d crypto/rsa/rsa_depr.d test/buildtest_engine.d test/testutil/output_helpers.d apps/storeutl.d crypto/kdf/hkdf.d crypto/idea/i_skey.d ssl/d1_msg.d test/sslapitest.d crypto/rsa/rsa_saos.d test/exptest.d test/buildtest_ssl2.d crypto/x509v3/v3_admis.d test/buildtest_pkcs7.d crypto/ct/ct_policy.d crypto/des/cfb64enc.d crypto/conf/conf_sap.d crypto/x509/by_dir.d crypto/des/cfb_enc.d crypto/cms/cms_ess.d crypto/modes/ofb128.d test/buildtest_conf_api.d crypto/engine/eng_lib.d crypto/sha/sha1_one.d crypto/rsa/rsa_asn1.d crypto/ocsp/ocsp_err.d crypto/conf/conf_lib.d crypto/rand/rand_win.d test/testutil/main.d crypto/rc2/rc2_skey.d crypto/x509v3/pcy_tree.d crypto/ct/ct_x509v3.d test/bio_memleak_test.d apps/rand.d crypto/asn1/x_val.d crypto/asn1/asn1_err.d crypto/ec/curve448/f_generic.d crypto/x509/x509spki.d crypto/evp/m_sha3.d test/ssl_cert_table_internal_test.d fuzz/asn1.d crypto/bn/asm/x86_64-gcc.d crypto/evp/cmeth_lib.d crypto/ts/ts_err.d crypto/engine/tb_dsa.d test/bntest.d crypto/cmac/cm_pmeth.d crypto/ec/ecp_nistp256.d test/x509aux.d crypto/md4/md4_one.d crypto/evp/m_md5_sha1.d crypto/siphash/siphash_pmeth.d crypto/modes/ccm128.d crypto/bn/bn_sqr.d crypto/evp/p_sign.d test/rsa_mp_test.d test/buildtest_srp.d crypto/bn/bn_ctx.d crypto/err/err_prn.d crypto/bf/bf_cfb64.d test/cipherbytes_test.d crypto/asn1/p5_scrypt.d crypto/des/fcrypt_b.d test/testutil/tap_bio.d test/poly1305_internal_test.d crypto/asn1/a_octet.d crypto/evp/p_dec.d crypto/x509v3/v3_pcia.d crypto/rsa/rsa_pss.d crypto/x509/x509_meth.d test/evp_extra_test.d crypto/async/arch/async_win.d test/x509_dup_cert_test.d test/bad_dtls_test.d crypto/asn1/p8_pkey.d test/crltest.d ssl/ssl_ciph.d crypto/bio/bss_conn.d crypto/evp/bio_md.d apps/ciphers.d ssl/record/rec_layer_s3.d crypto/store/store_strings.d apps/spkac.d crypto/md4/md4_dgst.d crypto/srp/srp_vfy.d crypto/x509v3/v3_genn.d test/asynctest.d ssl/d1_srtp.d test/buildtest_rand.d crypto/blake2/blake2s.d crypto/pkcs7/pk7_lib.d crypto/idea/i_cbc.d crypto/asn1/a_print.d ssl/ssl_lib.d ssl/pqueue.d crypto/pkcs7/pk7_smime.d crypto/asn1/asn_moid.d test/v3ext.d crypto/bn/bn_mod.d crypto/asn1/asn1_gen.d crypto/ui/ui_lib.d crypto/pem/pem_lib.d ssl/tls_srp.d crypto/x509/x509_vfy.d crypto/ec/ecp_nist.d apps/bf_prefix.d crypto/ec/ecdh_kdf.d crypto/evp/bio_enc.d test/asn1_encode_test.d crypto/bn/bn_lib.d crypto/evp/p5_crpt2.d crypto/evp/p_seal.d test/buildtest_hmac.d ssl/t1_trce.d crypto/modes/cfb128.d test/asn1_decode_test.d test/buildtest_store.d ssl/ssl_cert.d crypto/x509v3/v3_bcons.d crypto/x509v3/v3_akeya.d crypto/bf/bf_ecb.d crypto/evp/e_idea.d crypto/cmac/cmac.d crypto/asn1/d2i_pr.d crypto/asn1/tasn_fre.d crypto/ct/ct_b64.d crypto/rand/randfile.d crypto/lhash/lhash.d crypto/asn1/a_int.d crypto/x509/x_attrib.d crypto/evp/e_xcbc_d.d crypto/x509v3/pcy_map.d crypto/cms/cms_smime.d crypto/pkcs7/pk7_doit.d test/cmsapitest.d test/servername_test.d test/buildtest_cmac.d crypto/pkcs7/pk7_attr.d crypto/evp/pmeth_lib.d test/gosttest.d crypto/dsa/dsa_prn.d crypto/x509/x509_obj.d crypto/dsa/dsa_lib.d crypto/seed/seed_ofb.d crypto/x509v3/v3_ncons.d crypto/siphash/siphash_ameth.d crypto/rsa/rsa_sign.d crypto/bio/bss_dgram.d crypto/ct/ct_sct.d crypto/store/loader_file.d crypto/ripemd/rmd_dgst.d crypto/bn/bn_nist.d crypto/ct/ct_err.d apps/rehash.d crypto/x509v3/v3_purp.d crypto/ct/ct_prn.d ssl/methods.d crypto/asn1/a_mbstr.d test/rc2test.d crypto/cms/cms_asn1.d test/time_offset_test.d crypto/dsa/dsa_err.d crypto/bio/bf_lbuf.d crypto/x509/x509_cmp.d test/ssltest_old.d crypto/evp/pbe_scrypt.d apps/ca.d apps/ts.d ssl/statem/extensions_clnt.d crypto/dso/dso_openssl.d crypto/x509v3/v3_alt.d crypto/ec/ecp_nistputil.d crypto/x509/x509cset.d crypto/rand/rand_lib.d crypto/asn1/x_pkey.d crypto/des/set_key.d crypto/dsa/dsa_meth.d ssl/s3_msg.d crypto/ebcdic.d crypto/blake2/m_blake2b.d crypto/pkcs12/p12_crt.d ssl/s3_cbc.d crypto/pem/pem_err.d crypto/cryptlib.d test/ideatest.d crypto/ocsp/ocsp_cl.d test/conf_include_test.d crypto/evp/e_rc2.d apps/apps.d crypto/aes/aes_core.d test/testutil/tests.d test/threadstest.d crypto/x509/x509rset.d crypto/evp/e_rc4_hmac_md5.d crypto/x509v3/pcy_cache.d crypto/cms/cms_dd.d test/buildtest_symhacks.d test/dtlstest.d crypto/asn1/bio_ndef.d test/verify_extra_test.d crypto/evp/m_md5.d test/modes_internal_test.d test/tls13encryptiontest.d test/buildtest_comp.d test/dhtest.d crypto/rsa/rsa_ssl.d test/buildtest_obj_mac.d crypto/camellia/cmll_ecb.d crypto/x509/x_x509.d crypto/x509v3/v3_lib.d crypto/engine/eng_ctrl.d crypto/bf/bf_ofb64.d apps/passwd.d ssl/ssl_stat.d crypto/evp/e_chacha20_poly1305.d test/buildtest_dh.d apps/errstr.d crypto/modes/wrap128.d test/cipherlist_test.d crypto/bn/bn_mpi.d crypto/modes/cts128.d crypto/evp/p_verify.d crypto/bio/b_addr.d test/buildtest_rand_drbg.d crypto/cms/cms_env.d crypto/cms/cms_att.d crypto/evp/digest.d crypto/asn1/x_algor.d test/afalgtest.d fuzz/cms.d test/ocspapitest.d crypto/ocsp/ocsp_ht.d crypto/bio/b_print.d test/buildtest_camellia.d apps/s_server.d test/igetest.d crypto/des/ofb_enc.d apps/pkey.d crypto/aes/aes_ofb.d crypto/cms/cms_pwri.d crypto/pkcs12/pk12err.d crypto/ocsp/ocsp_vfy.d crypto/o_init.d crypto/objects/obj_err.d test/hmactest.d crypto/asn1/x_long.d crypto/pkcs7/pk7_asn1.d crypto/x509/x_pubkey.d crypto/des/ecb_enc.d crypto/des/ofb64enc.d test/ciphername_test.d test/buildtest_ct.d crypto/ec/curve448/curve448.d engines/e_capi.d crypto/x509v3/v3_pci.d apps/ec.d crypto/ts/ts_req_print.d crypto/x509v3/v3_pcons.d crypto/x509v3/v3_akey.d crypto/x509v3/v3_bitst.d crypto/ec/curve448/arch_32/f_impl.d test/buildtest_dsa.d test/chacha_internal_test.d crypto/evp/bio_ok.d crypto/mdc2/mdc2dgst.d crypto/des/xcbc_enc.d crypto/bio/b_sock2.d crypto/engine/eng_rdrand.d test/bftest.d test/rsa_test.d crypto/pkcs7/bio_pk7.d crypto/evp/m_md2.d ssl/ssl_txt.d test/drbgtest.d test/uitest.d crypto/dh/dh_meth.d crypto/hmac/hm_ameth.d apps/genpkey.d test/buildtest_ssl.d test/buildtest_x509v3.d crypto/asn1/a_sign.d test/buildtest_safestack.d crypto/asn1/tasn_scn.d crypto/evp/e_rc5.d crypto/ts/ts_conf.d crypto/ec/ec2_oct.d crypto/bn/bn_mont.d ssl/statem/statem.d crypto/objects/obj_lib.d crypto/rsa/rsa_chk.d crypto/bio/bss_sock.d crypto/dso/dso_dlfcn.d crypto/des/des_enc.d crypto/whrlpool/wp_dgst.d test/pbelutest.d crypto/ec/ec_print.d crypto/evp/evp_cnf.d test/srptest.d ssl/statem/statem_lib.d fuzz/x509.d test/buildtest_ts.d ssl/t1_enc.d test/buildtest_ecdh.d ssl/statem/extensions.d crypto/x509/x509_req.d crypto/pkcs12/p12_sbag.d crypto/x509v3/v3_utl.d test/testutil/test_cleanup.d crypto/bn/bn_intern.d crypto/bn/bn_prime.d crypto/rsa/rsa_ossl.d crypto/rsa/rsa_ameth.d crypto/cms/cms_kari.d apps/opt.d crypto/evp/pmeth_gn.d crypto/async/arch/async_posix.d crypto/getenv.d apps/pkcs7.d test/secmemtest.d crypto/asn1/asn_mstbl.d ssl/d1_lib.d test/stack_test.d crypto/des/qud_cksm.d test/ssl_ctx_test.d apps/cms.d apps/openssl.d crypto/bf/bf_enc.d crypto/rsa/rsa_pk1.d crypto/o_str.d apps/s_cb.d crypto/cpt_err.d apps/speed.d crypto/x509v3/v3err.d crypto/rsa/rsa_crpt.d crypto/asn1/a_bitstr.d crypto/bf/bf_skey.d test/aborttest.d crypto/rc2/rc2_ecb.d crypto/x509v3/v3_cpols.d crypto/x509v3/v3_addr.d crypto/evp/e_aes.d test/pkey_meth_test.d crypto/engine/eng_all.d crypto/x509/x_exten.d test/dsatest.d test/buildtest_ocsp.d crypto/threads_win.d ssl/ssl_asn1.d crypto/evp/evp_enc.d ssl/tls13_enc.d crypto/evp/e_des.d test/recordlentest.d crypto/x509v3/v3_asid.d crypto/evp/evp_lib.d apps/pkcs12.d test/ct_test.d crypto/buffer/buffer.d crypto/ec/ecp_oct.d crypto/ec/curve448/scalar.d test/rc4test.d crypto/asn1/i2d_pu.d apps/nseq.d crypto/rand/drbg_lib.d crypto/x509/x_x509a.d crypto/rand/rand_vms.d ssl/s3_lib.d crypto/x509/x509_def.d crypto/pkcs12/p12_p8e.d crypto/bio/b_dump.d crypto/bn/bn_shift.d test/buildtest_async.d crypto/kdf/kdf_err.d crypto/des/cbc_cksm.d test/buildtest_ui.d crypto/comp/comp_lib.d crypto/cms/cms_sd.d test/buildtest_idea.d crypto/cast/c_skey.d test/memleaktest.d crypto/dh/dh_err.d crypto/dh/dh_prn.d crypto/aes/aes_ige.d test/dtlsv1listentest.d test/buildtest_mdc2.d apps/app_rand.d crypto/siphash/siphash.d crypto/pem/pvkfmt.d crypto/evp/e_aes_cbc_hmac_sha1.d crypto/bn/bn_exp2.d crypto/asn1/t_pkey.d crypto/asn1/tasn_dec.d crypto/ts/ts_rsp_verify.d crypto/x509v3/v3_prn.d crypto/seed/seed_cbc.d crypto/bn/bn_const.d crypto/bio/bss_file.d crypto/ts/ts_req_utils.d apps/gendsa.d crypto/evp/evp_err.d crypto/dso/dso_win32.d crypto/asn1/asn_pack.d crypto/bio/bss_fd.d crypto/dh/dh_kdf.d crypto/asn1/ameth_lib.d crypto/md5/md5_one.d crypto/asn1/asn1_par.d crypto/dsa/dsa_gen.d test/buildtest_evp.d crypto/dsa/dsa_pmeth.d crypto/x509/t_x509.d crypto/evp/m_sha1.d crypto/modes/gcm128.d test/buildtest_asn1.d test/buildtest_ripemd.d apps/rsautl.d crypto/srp/srp_lib.d test/exdatatest.d test/testutil/cb.d crypto/mem_sec.d ssl/statem/extensions_srvr.d crypto/asn1/a_strnid.d crypto/init.d crypto/bio/bss_log.d crypto/dh/dh_depr.d test/asn1_internal_test.d crypto/buffer/buf_err.d crypto/x509v3/v3_sxnet.d crypto/rand/rand_unix.d crypto/md5/md5_dgst.d ssl/ssl_init.d apps/x509.d crypto/engine/eng_cnf.d ssl/record/ssl3_record_tls13.d crypto/asn1/p5_pbev2.d crypto/aes/aes_ecb.d crypto/evp/p5_crpt.d crypto/pkcs12/p12_utl.d crypto/x509/x509_err.d crypto/dsa/dsa_asn1.d crypto/ts/ts_verify_ctx.d crypto/cms/cms_err.d crypto/sha/sha512.d ssl/statem/statem_dtls.d apps/dsa.d crypto/aria/aria.d test/ssl_test.d test/ecstresstest.d test/buildtest_txt_db.d ssl/record/dtls1_bitmap.d crypto/bn/bn_x931p.d test/buildtest_rsa.d ssl/bio_ssl.d crypto/objects/o_names.d crypto/bn/bn_mul.d crypto/x509v3/v3_tlsf.d crypto/ec/ecp_smpl.d crypto/sm2/sm2_crypt.d crypto/dh/dh_asn1.d crypto/x509/x509_att.d crypto/seed/seed.d crypto/x509/x509_txt.d crypto/engine/tb_cipher.d test/buildtest_blowfish.d test/casttest.d crypto/ec/eck_prn.d crypto/dso/dso_dl.d crypto/objects/obj_xref.d crypto/des/fcrypt.d crypto/evp/c_allc.d crypto/evp/m_ripemd.d crypto/ct/ct_oct.d test/buildtest_asn1t.d crypto/bn/bn_div.d crypto/blake2/m_blake2s.d crypto/des/str2key.d crypto/ec/ec_lib.d crypto/evp/evp_key.d crypto/pkcs12/p12_kiss.d crypto/objects/obj_dat.d crypto/ec/curve448/eddsa.d crypto/evp/e_camellia.d crypto/cast/c_ofb64.d crypto/pkcs12/p12_attr.d crypto/x509/x509type.d crypto/asn1/t_bitst.d test/lhash_test.d crypto/rsa/rsa_oaep.d crypto/asn1/a_time.d crypto/sm3/m_sm3.d crypto/sm2/sm2_err.d test/d2i_test.d test/sysdefaulttest.d fuzz/conf.d crypto/store/store_lib.d crypto/x509v3/v3_pku.d crypto/pem/pem_pk8.d test/wpackettest.d engines/e_padlock.d crypto/pkcs12/p12_mutl.d crypto/engine/eng_err.d crypto/conf/conf_def.d test/testutil/format_output.d crypto/asn1/f_int.d crypto/x509/x_crl.d crypto/camellia/cmll_cfb.d crypto/evp/evp_pkey.d crypto/sm3/sm3.d crypto/x509v3/v3_info.d test/buildtest_ebcdic.d crypto/pkcs12/p12_p8d.d crypto/asn1/a_digest.d crypto/dh/dh_check.d apps/rsa.d crypto/ex_data.d crypto/kdf/tls1_prf.d crypto/dh/dh_rfc5114.d crypto/conf/conf_api.d apps/pkcs8.d crypto/evp/m_md4.d ssl/s3_enc.d crypto/cms/cms_enc.d crypto/dsa/dsa_vrf.d crypto/engine/tb_pkmeth.d test/bio_callback_test.d crypto/bn/bn_word.d crypto/x509/x509name.d crypto/x509v3/v3_skey.d crypto/seed/seed_cfb.d crypto/x509/x509_set.d crypto/store/store_err.d crypto/sha/sha256.d crypto/asn1/a_i2d_fp.d crypto/pem/pem_xaux.d crypto/ocsp/ocsp_lib.d test/buildtest_pkcs12.d ssl/packet.d crypto/conf/conf_err.d crypto/dsa/dsa_depr.d crypto/o_fips.d crypto/evp/e_des3.d crypto/asn1/asn1_lib.d crypto/bio/bf_null.d crypto/x509v3/pcy_data.d test/sm4_internal_test.d crypto/evp/e_aria.d crypto/ec/ecx_meth.d test/mdc2test.d apps/crl2p7.d crypto/cms/cms_lib.d crypto/x509v3/pcy_lib.d crypto/bio/bf_buff.d crypto/asn1/d2i_pu.d crypto/x509/t_req.d crypto/des/rand_key.d crypto/ts/ts_lib.d crypto/store/store_register.d crypto/cast/c_ecb.d crypto/ec/ec_key.d crypto/x509/x509_lu.d crypto/x509/x_all.d crypto/asn1/n_pkey.d crypto/asn1/p5_pbe.d crypto/evp/m_null.d test/enginetest.d crypto/rand/drbg_ctr.d crypto/camellia/cmll_ctr.d crypto/bn/bn_gf2m.d crypto/cms/cms_cd.d crypto/ui/ui_null.d test/rsa_complex.d crypto/x509/x_name.d test/buildtest_pem2.d crypto/ec/ec_cvt.d test/cipher_overhead_test.d crypto/dh/dh_gen.d crypto/engine/tb_rand.d crypto/evp/m_sigver.d crypto/ui/ui_openssl.d test/drbg_cavs_test.d crypto/rsa/rsa_err.d crypto/bn/bn_depr.d crypto/ec/ecdsa_vrf.d crypto/cmac/cm_ameth.d crypto/rand/rand_egd.d crypto/x509/x509_d2.d ssl/record/ssl3_buffer.d crypto/asn1/x_bignum.d crypto/evp/p_open.d crypto/asn1/tasn_typ.d apps/req.d ssl/t1_lib.d crypto/bio/b_sock.d test/test_test.d test/ec_internal_test.d test/danetest.d crypto/ocsp/ocsp_ext.d crypto/aes/aes_cbc.d crypto/pkcs12/p12_add.d crypto/rsa/rsa_meth.d fuzz/server.d crypto/evp/e_bf.d test/testutil/stanza.d crypto/bio/bss_mem.d test/rdrand_sanitytest.d crypto/cast/c_cfb64.d crypto/evp/bio_b64.d crypto/aes/aes_wrap.d crypto/asn1/a_utctm.d crypto/ui/ui_err.d crypto/evp/e_old.d apps/pkeyparam.d crypto/x509v3/v3_conf.d crypto/pkcs12/p12_decr.d crypto/bn/bn_err.d crypto/x509/x509_trs.d crypto/ctype.d test/dsa_no_digest_size_test.d ssl/ssl_err.d crypto/dh/dh_pmeth.d crypto/async/arch/async_null.d fuzz/bignum.d apps/dsaparam.d ssl/statem/extensions_cust.d ssl/statem/statem_srvr.d test/cmactest.d test/fatalerrtest.d crypto/ec/ec_ameth.d crypto/ec/curve25519.d crypto/evp/m_mdc2.d test/bio_enc_test.d crypto/engine/tb_dh.d crypto/pem/pem_sign.d crypto/modes/xts128.d crypto/asn1/evp_asn1.d crypto/bn/bn_blind.d crypto/des/ofb64ede.d test/constant_time_test.d crypto/ec/ec_oct.d crypto/poly1305/poly1305.d test/buildtest_objects.d crypto/mem_dbg.d test/v3nametest.d test/buildtest_tls1.d crypto/uid.d crypto/mem.d crypto/dso/dso_vms.d apps/smime.d crypto/rsa/rsa_x931.d crypto/engine/tb_digest.d apps/enc.d test/buildtest_opensslv.d crypto/asn1/t_spki.d ssl/ssl_rsa.d test/sslcorrupttest.d test/x509_check_cert_pkey_test.d crypto/ct/ct_log.d test/x509_time_test.d test/testutil/driver.d crypto/sm4/sm4.d crypto/mdc2/mdc2_one.d crypto/rc2/rc2_cbc.d crypto/ec/ec2_smpl.d test/buildtest_aes.d apps/srp.d crypto/rsa/rsa_prn.d crypto/rsa/rsa_lib.d crypto/modes/ocb128.d crypto/cversion.d crypto/rand/rand_err.d crypto/pkcs12/p12_asn.d crypto/dsa/dsa_sign.d
+DEPS=crypto/sm2/sm2_err.d crypto/conf/conf_api.d crypto/ec/ecp_smpl.d crypto/des/set_key.d crypto/x509v3/pcy_data.d crypto/x509v3/v3_ncons.d crypto/dh/dh_depr.d test/x509_internal_test.d crypto/rand/drbg_ctr.d crypto/asn1/p5_pbev2.d crypto/evp/p_verify.d crypto/asn1/x_bignum.d crypto/ec/ec_ameth.d crypto/dh/dh_asn1.d test/buildtest_e_os2.d apps/opt.d apps/genpkey.d crypto/camellia/cmll_misc.d test/testutil/basic_output.d crypto/evp/pmeth_lib.d crypto/asn1/a_print.d crypto/x509/by_file.d crypto/modes/cts128.d crypto/evp/m_ripemd.d crypto/camellia/cmll_ecb.d test/buildtest_rsa.d crypto/dsa/dsa_gen.d apps/pkeyparam.d crypto/lhash/lhash.d test/sysdefaulttest.d crypto/bn/bn_kron.d test/pbelutest.d ssl/bio_ssl.d crypto/x509/x509_d2.d apps/ecparam.d crypto/err/err_prn.d crypto/bio/bss_conn.d crypto/init.d crypto/asn1/tasn_dec.d crypto/x509/x509type.d test/buildtest_md4.d crypto/ct/ct_b64.d crypto/bn/bn_intern.d apps/pkey.d crypto/sha/sha1_one.d crypto/dh/dh_key.d test/verify_extra_test.d test/md2test.d crypto/x509/x509_err.d crypto/sha/sha1dgst.d ssl/record/rec_layer_s3.d test/ct_test.d crypto/evp/p_dec.d crypto/asn1/nsseq.d crypto/bn/bn_mont.d crypto/srp/srp_vfy.d apps/ts.d ssl/record/dtls1_bitmap.d crypto/ec/ec_pmeth.d apps/ciphers.d test/hmactest.d crypto/pkcs12/p12_kiss.d crypto/rsa/rsa_depr.d crypto/objects/obj_dat.d crypto/pkcs12/p12_utl.d crypto/engine/eng_dyn.d crypto/rsa/rsa_mp.d crypto/whrlpool/wp_dgst.d test/buildtest_ui.d crypto/dso/dso_win32.d test/mdc2_internal_test.d crypto/x509/x509_v3.d ssl/tls13_enc.d apps/pkeyutl.d crypto/ocsp/ocsp_asn.d crypto/ctype.d crypto/poly1305/poly1305_ameth.d test/dtlsv1listentest.d test/ssltestlib.d crypto/aes/aes_cfb.d crypto/pkcs12/p12_p8e.d crypto/ec/ecdh_kdf.d crypto/ec/ecp_nist.d crypto/asn1/asn_mstbl.d crypto/evp/pmeth_gn.d test/testutil/tap_bio.d crypto/bio/b_sock.d test/exdatatest.d apps/pkcs7.d apps/errstr.d crypto/bn/bn_const.d ssl/t1_enc.d crypto/engine/tb_dsa.d crypto/dso/dso_vms.d crypto/x509v3/v3_cpols.d crypto/siphash/siphash_ameth.d test/chacha_internal_test.d crypto/comp/c_zlib.d crypto/rand/rand_egd.d crypto/asn1/tasn_utl.d crypto/x509/x509_lu.d crypto/x509/x509_vfy.d crypto/x509v3/pcy_node.d crypto/evp/evp_enc.d crypto/asn1/p5_pbe.d test/enginetest.d crypto/bio/b_dump.d crypto/bio/bio_cb.d crypto/x509v3/v3_pcia.d crypto/bf/bf_enc.d crypto/dh/dh_lib.d test/buildtest_jafp.d crypto/idea/i_cbc.d crypto/x509v3/v3_pcons.d crypto/ts/ts_rsp_sign.d crypto/x509v3/pcy_cache.d test/testutil/driver.d crypto/o_init.d test/aborttest.d test/rsa_test.d crypto/mem_dbg.d crypto/des/pcbc_enc.d crypto/engine/eng_err.d crypto/store/store_init.d crypto/rsa/rsa_crpt.d crypto/asn1/asn1_item_list.d test/buildtest_ebcdic.d test/buildtest_ec.d test/asn1_time_test.d crypto/asn1/a_strex.d crypto/x509v3/pcy_map.d crypto/pem/pem_pkey.d crypto/x509/x_req.d crypto/x509/x509_r2x.d crypto/x509/x509_cmp.d crypto/evp/p5_crpt.d test/gosttest.d apps/passwd.d apps/s_socket.d crypto/buffer/buffer.d test/versions.d test/sslapitest.d crypto/buffer/buf_err.d crypto/des/qud_cksm.d crypto/bn/bn_word.d crypto/x509v3/v3_pku.d crypto/ec/ecdsa_ossl.d test/cipher_overhead_test.d ssl/d1_lib.d ssl/s3_enc.d crypto/asn1/a_gentm.d crypto/ui/ui_openssl.d crypto/srp/srp_lib.d crypto/engine/tb_cipher.d crypto/bn/bn_blind.d test/sslbuffertest.d crypto/asn1/bio_asn1.d crypto/dh/dh_check.d crypto/asn1/t_spki.d crypto/store/store_strings.d crypto/camellia/cmll_ofb.d crypto/x509/x_crl.d test/ectest.d test/drbg_cavs_test.d crypto/asn1/x_info.d crypto/evp/c_alld.d crypto/asn1/ameth_lib.d crypto/evp/p5_crpt2.d apps/apps.d crypto/sm3/sm3.d crypto/ec/ecp_nistz256.d crypto/cast/c_ofb64.d crypto/rsa/rsa_chk.d crypto/x509v3/v3_bcons.d crypto/evp/m_sigver.d crypto/rand/rand_lib.d crypto/rc2/rc2cfb64.d crypto/x509v3/v3_alt.d fuzz/test-corpus.d crypto/o_dir.d test/buildtest_store.d crypto/pkcs12/p12_add.d crypto/ec/curve448/curve448_tables.d crypto/asn1/t_bitst.d crypto/engine/eng_lib.d crypto/seed/seed_ofb.d test/buildtest_cast.d crypto/asn1/d2i_pr.d test/asn1_string_table_test.d test/dtlstest.d test/sanitytest.d crypto/asn1/asn1_par.d crypto/conf/conf_lib.d crypto/cms/cms_env.d crypto/ec/ecp_nistputil.d test/buildtest_pkcs12.d crypto/x509/x_x509a.d crypto/bio/bss_mem.d test/buildtest_bio.d test/buildtest_ecdh.d test/rc2test.d ssl/record/ssl3_record.d crypto/kdf/kdf_err.d crypto/idea/i_skey.d crypto/comp/comp_err.d crypto/evp/p_enc.d test/asn1_encode_test.d crypto/asn1/d2i_pu.d apps/version.d fuzz/client.d apps/gendsa.d crypto/evp/e_des.d crypto/modes/cfb128.d ssl/record/ssl3_buffer.d crypto/asn1/tasn_fre.d crypto/x509/x509_trs.d test/dtls_mtu_test.d test/memleaktest.d test/buildtest_srp.d crypto/engine/tb_digest.d crypto/pem/pem_err.d test/x509_check_cert_pkey_test.d apps/s_cb.d crypto/cms/cms_enc.d crypto/asn1/p8_pkey.d crypto/bn/bn_gf2m.d test/buildtest_symhacks.d crypto/rsa/rsa_err.d crypto/bf/bf_cfb64.d crypto/asn1/asn1_err.d ssl/ssl_stat.d crypto/evp/e_rc4_hmac_md5.d crypto/engine/tb_pkmeth.d crypto/cms/cms_dd.d test/buildtest_aes.d crypto/bio/bss_sock.d crypto/rand/rand_unix.d ssl/d1_msg.d crypto/pkcs7/pk7_doit.d crypto/bio/bss_log.d crypto/asn1/a_i2d_fp.d crypto/rsa/rsa_x931.d crypto/des/ofb64ede.d crypto/dsa/dsa_asn1.d test/rsa_complex.d crypto/asn1/i2d_pr.d crypto/x509v3/v3_lib.d crypto/bn/bn_mul.d crypto/engine/eng_table.d test/pemtest.d apps/storeutl.d test/x509_time_test.d crypto/x509v3/v3_pmaps.d test/mdc2test.d crypto/ocsp/ocsp_vfy.d crypto/cms/cms_att.d test/buildtest_objects.d test/clienthellotest.d test/igetest.d crypto/pkcs12/p12_asn.d ssl/ssl_lib.d crypto/bn/bn_shift.d crypto/stack/stack.d test/buildtest_ssl2.d crypto/ec/curve448/eddsa.d apps/openssl.d crypto/err/err.d crypto/asn1/a_type.d crypto/ec/ec_asn1.d crypto/dh/dh_ameth.d apps/rehash.d crypto/asn1/i2d_pu.d crypto/md5/md5_dgst.d crypto/sha/sha256.d test/buildtest_conf_api.d crypto/evp/bio_enc.d fuzz/bignum.d engines/e_capi.d crypto/pkcs12/p12_key.d crypto/x509v3/v3_ia5.d crypto/evp/p_lib.d crypto/o_time.d crypto/x509v3/v3_sxnet.d test/cmactest.d crypto/o_fips.d crypto/bn/bn_lib.d crypto/asn1/a_object.d crypto/bio/bf_lbuf.d apps/sess_id.d crypto/idea/i_ecb.d ssl/tls_srp.d crypto/bn/bn_x931p.d test/buildtest_ssl.d crypto/rand/rand_vms.d crypto/asn1/a_utf8.d crypto/ocsp/v3_ocsp.d crypto/ec/ec_key.d crypto/evp/evp_lib.d crypto/ec/ec_cvt.d apps/ec.d crypto/des/str2key.d crypto/bn/bn_recp.d crypto/ocsp/ocsp_err.d crypto/modes/ocb128.d crypto/rsa/rsa_oaep.d crypto/bio/bss_file.d crypto/aes/aes_core.d crypto/rsa/rsa_pmeth.d test/buildtest_pkcs7.d ssl/t1_lib.d test/cipherlist_test.d test/evp_extra_test.d crypto/x509/x_x509.d crypto/evp/e_rc5.d crypto/x509v3/v3_tlsf.d crypto/async/async_wait.d crypto/engine/eng_init.d crypto/aes/aes_ofb.d crypto/engine/eng_ctrl.d test/testutil/cb.d crypto/x509/x509_vpm.d crypto/ec/ecp_oct.d apps/spkac.d crypto/asn1/a_bitstr.d test/x509_dup_cert_test.d crypto/bio/bio_err.d crypto/engine/tb_eckey.d crypto/dh/dh_pmeth.d ssl/statem/extensions_clnt.d crypto/dsa/dsa_sign.d test/ciphername_test.d crypto/blake2/m_blake2s.d test/ssl_test_ctx.d crypto/rsa/rsa_ameth.d crypto/ripemd/rmd_one.d crypto/bio/b_print.d crypto/modes/ccm128.d apps/crl2p7.d crypto/dso/dso_dlfcn.d crypto/threads_win.d crypto/objects/obj_lib.d crypto/aes/aes_ige.d crypto/asn1/tasn_new.d ssl/ssl_sess.d test/buildtest_asn1t.d crypto/rsa/rsa_prn.d test/buildtest_md5.d crypto/dsa/dsa_meth.d test/threadstest.d crypto/x509/x509_def.d ssl/ssl_asn1.d crypto/x509v3/v3_genn.d crypto/dsa/dsa_ossl.d crypto/threads_pthread.d crypto/des/ecb_enc.d crypto/evp/e_null.d test/buildtest_x509.d fuzz/conf.d crypto/ec/eck_prn.d crypto/dsa/dsa_lib.d crypto/asn1/asn1_gen.d crypto/hmac/hm_pmeth.d ssl/s3_lib.d crypto/lhash/lh_stats.d crypto/objects/obj_err.d apps/s_time.d apps/genrsa.d crypto/ts/ts_err.d test/sm2_internal_test.d crypto/engine/eng_all.d crypto/evp/e_idea.d crypto/bn/bn_dh.d crypto/x509v3/v3_enum.d crypto/evp/evp_pbe.d crypto/hmac/hmac.d crypto/ec/ec_lib.d crypto/ec/curve25519.d apps/ca.d crypto/evp/bio_ok.d crypto/hmac/hm_ameth.d crypto/conf/conf_mod.d crypto/pkcs7/pk7_mime.d crypto/uid.d crypto/kdf/hkdf.d crypto/bn/bn_ctx.d test/danetest.d crypto/cms/cms_cd.d crypto/ec/ec_check.d crypto/getenv.d ssl/statem/statem_clnt.d crypto/pkcs7/pk7_lib.d crypto/seed/seed_ecb.d crypto/asn1/a_mbstr.d crypto/asn1/a_verify.d crypto/bn/bn_depr.d crypto/bf/bf_ecb.d test/modes_internal_test.d crypto/x509v3/v3_admis.d apps/verify.d crypto/sm2/sm2_pmeth.d crypto/ec/ecp_nistp521.d test/tls13ccstest.d crypto/evp/m_md2.d crypto/cms/cms_lib.d crypto/ocsp/ocsp_prn.d test/rsa_mp_test.d test/testutil/output_helpers.d apps/srp.d crypto/asn1/asn_moid.d crypto/txt_db/txt_db.d crypto/blake2/blake2b.d crypto/seed/seed.d test/srptest.d crypto/pem/pem_info.d test/buildtest_cmac.d crypto/ct/ct_sct.d test/ssltest_old.d crypto/aria/aria.d apps/speed.d crypto/dso/dso_err.d crypto/ui/ui_err.d crypto/bn/bn_sqrt.d crypto/asn1/t_pkey.d ssl/record/ssl3_record_tls13.d crypto/des/cfb64ede.d test/evp_test.d crypto/x509v3/v3_bitst.d test/testutil/test_cleanup.d test/buildtest_asn1.d crypto/pkcs12/p12_attr.d crypto/x509/x_pubkey.d crypto/rsa/rsa_x931g.d crypto/rc2/rc2_skey.d test/test_test.d crypto/asn1/tasn_typ.d apps/enc.d crypto/cms/cms_ess.d ssl/s3_msg.d ssl/ssl_conf.d test/buildtest_async.d crypto/x509v3/v3_pci.d crypto/ex_data.d crypto/ts/ts_verify_ctx.d crypto/asn1/a_digest.d test/stack_test.d crypto/cms/cms_asn1.d ssl/ssl_init.d test/buildtest_opensslv.d ssl/statem/extensions_cust.d test/secmemtest.d crypto/pkcs12/p12_npas.d crypto/ec/ec_kmeth.d crypto/sm3/m_sm3.d crypto/bn/bn_div.d test/buildtest_evp.d crypto/ocsp/ocsp_ht.d ssl/methods.d crypto/cms/cms_sd.d crypto/ct/ct_vfy.d crypto/cryptlib.d crypto/ec/curve448/scalar.d crypto/idea/i_cfb64.d test/buildtest_x509_vfy.d test/handshake_helper.d crypto/threads_none.d crypto/bn/bn_rand.d crypto/ec/curve448/f_generic.d test/bioprinttest.d crypto/evp/e_aes_cbc_hmac_sha1.d crypto/asn1/x_long.d test/testutil/stanza.d crypto/md4/md4_dgst.d ssl/ssl_txt.d crypto/bio/bss_null.d crypto/evp/m_md4.d crypto/asn1/tasn_prn.d crypto/cms/cms_smime.d crypto/asn1/x_sig.d apps/pkcs8.d crypto/asn1/a_utctm.d crypto/x509/x509rset.d crypto/dsa/dsa_pmeth.d crypto/des/xcbc_enc.d test/buildtest_rand.d crypto/aes/aes_wrap.d test/buildtest_tls1.d crypto/modes/wrap128.d crypto/pkcs12/p12_decr.d apps/pkcs12.d crypto/asn1/x_int64.d crypto/asn1/p5_scrypt.d crypto/store/store_err.d crypto/asn1/a_int.d crypto/engine/tb_rsa.d ssl/statem/statem.d crypto/conf/conf_def.d crypto/evp/e_bf.d crypto/des/ofb_enc.d crypto/pem/pem_sign.d crypto/o_fopen.d crypto/md5/md5_one.d crypto/rsa/rsa_saos.d crypto/evp/e_aes.d test/sslcorrupttest.d crypto/des/ofb64enc.d test/rc5test.d crypto/rsa/rsa_sign.d ssl/packet.d crypto/x509v3/v3_int.d test/buildtest_pem.d crypto/dsa/dsa_ameth.d crypto/evp/bio_md.d test/v3nametest.d crypto/cast/c_skey.d crypto/bn/bn_exp2.d crypto/kdf/scrypt.d ssl/ssl_mcnf.d test/testutil/tests.d crypto/bio/bf_buff.d crypto/evp/e_camellia.d crypto/asn1/a_sign.d crypto/dsa/dsa_prn.d crypto/rsa/rsa_meth.d crypto/ec/ec2_oct.d test/buildtest_camellia.d crypto/des/rand_key.d crypto/bn/rsaz_exp.d crypto/rsa/rsa_ossl.d test/bad_dtls_test.d crypto/pem/pem_lib.d test/time_offset_test.d crypto/poly1305/poly1305_pmeth.d crypto/asn1/x_val.d crypto/pkcs12/p12_crt.d crypto/async/arch/async_win.d apps/app_rand.d crypto/x509/by_dir.d crypto/conf/conf_ssl.d crypto/cversion.d test/buildtest_pem2.d crypto/rsa/rsa_lib.d test/bntest.d crypto/asn1/a_octet.d crypto/evp/p_seal.d crypto/aes/aes_misc.d crypto/cast/c_enc.d crypto/idea/i_ofb64.d crypto/rsa/rsa_asn1.d test/uitest.d crypto/engine/eng_list.d crypto/pkcs7/pk7_attr.d crypto/ts/ts_asn1.d crypto/async/async.d test/buildtest_safestack.d crypto/ui/ui_null.d ssl/ssl_rsa.d crypto/poly1305/poly1305.d crypto/x509/x509_meth.d test/buildtest_srtp.d test/bio_enc_test.d test/buildtest_mdc2.d crypto/sm2/sm2_crypt.d test/buildtest_whrlpool.d test/ssl_test_ctx_test.d crypto/cpt_err.d crypto/x509/x509_req.d crypto/evp/digest.d test/buildtest_seed.d crypto/asn1/x_algor.d crypto/x509v3/v3_purp.d crypto/async/arch/async_posix.d ssl/statem/statem_dtls.d crypto/asn1/a_d2i_fp.d crypto/bio/bss_dgram.d apps/dgst.d test/bio_callback_test.d crypto/engine/eng_cnf.d crypto/evp/e_aria.d crypto/x509/x509_ext.d crypto/x509v3/v3_prn.d test/buildtest_ecdsa.d crypto/bn/asm/x86_64-gcc.d test/asynctest.d crypto/x509/x_name.d crypto/evp/bio_b64.d crypto/asn1/bio_ndef.d test/testutil/random.d test/buildtest_idea.d crypto/bn/bn_err.d test/sm4_internal_test.d apps/s_client.d crypto/evp/cmeth_lib.d crypto/async/async_err.d crypto/engine/eng_pkey.d crypto/sm4/sm4.d crypto/evp/m_mdc2.d test/buildtest_txt_db.d test/buildtest_kdf.d fuzz/ct.d test/buildtest_dsa.d fuzz/asn1parse.d test/asn1_decode_test.d crypto/x509/t_crl.d test/curve448_internal_test.d ssl/statem/extensions.d crypto/asn1/x_spki.d test/buildtest_rand_drbg.d test/cmsapitest.d crypto/ui/ui_lib.d crypto/ct/ct_policy.d crypto/evp/m_null.d test/buildtest_buffer.d crypto/bn/bn_mod.d test/asn1_internal_test.d crypto/x509/x509name.d crypto/dh/dh_rfc5114.d crypto/ct/ct_err.d crypto/camellia/cmll_ctr.d test/buildtest_ossl_typ.d crypto/modes/xts128.d crypto/evp/e_aes_cbc_hmac_sha256.d apps/req.d crypto/asn1/a_dup.d test/ideatest.d test/poly1305_internal_test.d crypto/bio/bss_fd.d crypto/bn/bn_gcd.d crypto/ec/ec_curve.d crypto/bio/bf_nbio.d apps/engine.d crypto/x509/t_req.d test/ec_internal_test.d apps/dsaparam.d crypto/asn1/a_time.d test/testutil/testutil_init.d crypto/ts/ts_rsp_utils.d crypto/ts/ts_req_print.d test/casttest.d crypto/des/cbc_cksm.d crypto/des/ecb3_enc.d crypto/bio/bss_bio.d apps/rsa.d crypto/asn1/evp_asn1.d crypto/ebcdic.d crypto/pem/pem_xaux.d crypto/modes/cbc128.d crypto/ec/ec_mult.d test/gmdifftest.d crypto/mdc2/mdc2_one.d test/rdrand_sanitytest.d crypto/evp/e_xcbc_d.d crypto/asn1/tasn_scn.d test/d2i_test.d crypto/asn1/asn_pack.d crypto/dso/dso_dl.d crypto/x509v3/pcy_tree.d crypto/dh/dh_kdf.d crypto/rsa/rsa_ssl.d crypto/ocsp/ocsp_lib.d crypto/x509v3/v3_skey.d test/lhash_test.d crypto/engine/eng_fat.d crypto/bn/bn_sqr.d crypto/engine/tb_dh.d crypto/evp/p_sign.d ssl/statem/statem_lib.d crypto/err/err_all.d crypto/ts/ts_rsp_verify.d crypto/mem.d crypto/evp/names.d fuzz/asn1.d crypto/pkcs12/pk12err.d crypto/evp/c_allc.d crypto/x509/x509cset.d crypto/ts/ts_lib.d crypto/des/cfb_enc.d crypto/x509v3/pcy_lib.d crypto/ec/ec_err.d crypto/ts/ts_conf.d crypto/evp/encode.d crypto/des/cfb64enc.d crypto/evp/e_old.d crypto/evp/pmeth_fn.d apps/s_server.d crypto/ec/ecx_meth.d crypto/x509v3/v3_asid.d test/bio_memleak_test.d crypto/store/store_lib.d crypto/ct/ct_prn.d test/x509aux.d apps/dsa.d crypto/ripemd/rmd_dgst.d test/buildtest_stack.d crypto/md4/md4_one.d crypto/pkcs7/pkcs7err.d crypto/rsa/rsa_pk1.d apps/asn1pars.d test/dsatest.d crypto/sm2/sm2_sign.d crypto/asn1/a_strnid.d test/cipherbytes_test.d crypto/pkcs12/p12_mutl.d crypto/dh/dh_rfc7919.d test/buildtest_obj_mac.d crypto/pem/pem_x509.d crypto/bn/bn_add.d crypto/rsa/rsa_none.d test/drbgtest.d test/buildtest_conf.d fuzz/cms.d crypto/camellia/cmll_cfb.d crypto/objects/o_names.d crypto/ec/ecdsa_sign.d crypto/engine/tb_rand.d crypto/ec/ecp_nistp256.d crypto/dsa/dsa_depr.d test/buildtest_comp.d crypto/modes/ofb128.d test/buildtest_ripemd.d ssl/d1_srtp.d crypto/asn1/n_pkey.d crypto/ocsp/ocsp_ext.d crypto/evp/m_sha3.d crypto/dso/dso_lib.d apps/x509.d test/dhtest.d crypto/cast/c_cfb64.d test/buildtest_blowfish.d test/buildtest_rc4.d crypto/cms/cms_pwri.d crypto/x509/x509spki.d crypto/rc2/rc2ofb64.d crypto/pkcs7/pk7_asn1.d crypto/bio/b_sock2.d crypto/x509/x509_set.d crypto/ct/ct_sct_ctx.d crypto/des/des_enc.d test/exptest.d crypto/x509/x_exten.d test/buildtest_ocsp.d test/tls13encryptiontest.d crypto/conf/conf_sap.d crypto/evp/m_md5_sha1.d crypto/ec/ecp_mont.d apps/nseq.d apps/ocsp.d crypto/x509v3/v3_conf.d crypto/evp/p_open.d crypto/engine/eng_rdrand.d fuzz/bndiv.d test/testutil/main.d crypto/bn/bn_print.d test/buildtest_sha.d test/buildtest_ts.d test/rc4test.d crypto/bf/bf_ofb64.d crypto/evp/pbe_scrypt.d crypto/dsa/dsa_key.d crypto/pkcs7/pk7_smime.d crypto/rand/rand_err.d crypto/cms/cms_io.d test/buildtest_hmac.d crypto/cms/cms_kari.d apps/cms.d test/bftest.d crypto/pem/pvkfmt.d crypto/ec/ecdsa_vrf.d crypto/rc2/rc2_cbc.d crypto/bio/bss_acpt.d test/siphash_internal_test.d crypto/dso/dso_openssl.d engines/e_padlock.d crypto/conf/conf_err.d test/pkey_meth_test.d crypto/mdc2/mdc2dgst.d test/ecdsatest.d crypto/bn/bn_prime.d crypto/evp/e_chacha20_poly1305.d ssl/ssl_utst.d fuzz/x509.d crypto/asn1/f_int.d apps/rand.d test/recordlentest.d crypto/rsa/rsa_gen.d crypto/rc2/rc2_ecb.d crypto/comp/comp_lib.d test/ssl_test.d test/buildtest_ct.d test/v3ext.d crypto/x509v3/v3_akeya.d crypto/ct/ct_x509v3.d crypto/ec/ec2_smpl.d crypto/evp/m_sha1.d crypto/kdf/tls1_prf.d test/ocspapitest.d crypto/modes/ctr128.d test/ecstresstest.d crypto/bn/bn_nist.d apps/rsautl.d crypto/asn1/asn1_lib.d crypto/async/arch/async_null.d crypto/x509v3/v3_akey.d engines/e_afalg.d crypto/seed/seed_cbc.d crypto/x509/t_x509.d crypto/seed/seed_cfb.d crypto/ec/curve448/curve448.d crypto/pkcs7/bio_pk7.d test/asynciotest.d crypto/x509/x_attrib.d crypto/bn/bn_exp.d crypto/ec/curve448/arch_32/f_impl.d crypto/evp/m_md5.d test/buildtest_des.d test/afalgtest.d crypto/bn/bn_srp.d crypto/evp/evp_key.d crypto/cms/cms_err.d test/servername_test.d crypto/asn1/asn_mime.d crypto/pem/pem_oth.d crypto/cmac/cmac.d crypto/pkcs12/p12_init.d crypto/bio/bio_lib.d crypto/mem_sec.d crypto/x509/x509_txt.d crypto/store/loader_file.d crypto/evp/e_cast.d crypto/bn/bn_mpi.d test/buildtest_dtls1.d test/buildtest_lhash.d crypto/modes/gcm128.d test/conf_include_test.d crypto/ocsp/ocsp_cl.d crypto/cmac/cm_ameth.d crypto/dsa/dsa_vrf.d crypto/ec/ec_print.d crypto/evp/e_des3.d test/buildtest_rc2.d ssl/t1_trce.d fuzz/server.d test/crltest.d crypto/des/fcrypt_b.d crypto/rand/rand_win.d test/ctype_internal_test.d crypto/cmac/cm_pmeth.d apps/crl.d crypto/bio/bio_meth.d crypto/evp/evp_pkey.d test/errtest.d ssl/ssl_ciph.d crypto/conf/conf_mall.d crypto/evp/e_rc2.d crypto/pkcs12/p12_sbag.d crypto/x509/x509_obj.d crypto/x509/x_all.d crypto/ec/ec_oct.d test/buildtest_engine.d test/dsa_no_digest_size_test.d test/buildtest_x509v3.d crypto/x509v3/v3_addr.d crypto/x509/x509_att.d crypto/ec/ecdh_ossl.d test/buildtest_crypto.d test/ssl_ctx_test.d crypto/bio/bf_null.d test/destest.d crypto/des/fcrypt.d crypto/rand/drbg_lib.d crypto/dsa/dsa_err.d test/buildtest_bn.d crypto/ui/ui_util.d crypto/objects/obj_xref.d crypto/x509v3/v3_extku.d crypto/dh/dh_prn.d apps/smime.d crypto/dh/dh_meth.d crypto/bf/bf_skey.d crypto/pem/pem_all.d apps/dhparam.d test/drbg_cavs_data.d ssl/statem/extensions_srvr.d ssl/ssl_err.d crypto/o_str.d crypto/evp/m_wp.d crypto/dh/dh_err.d ssl/record/rec_layer_d1.d test/wpackettest.d crypto/ct/ct_log.d crypto/x509v3/v3err.d crypto/blake2/blake2s.d ssl/ssl_cert.d crypto/pem/pem_pk8.d apps/prime.d crypto/evp/e_rc4.d crypto/asn1/tasn_enc.d crypto/sha/sha512.d ssl/pqueue.d test/constant_time_test.d crypto/dh/dh_gen.d fuzz/crl.d crypto/store/store_register.d crypto/cast/c_ecb.d crypto/asn1/f_string.d ssl/statem/statem_srvr.d crypto/rsa/rsa_pss.d test/buildtest_dh.d crypto/evp/e_seed.d ssl/s3_cbc.d crypto/des/cbc_enc.d crypto/x509v3/v3_crld.d crypto/blake2/m_blake2b.d crypto/ocsp/ocsp_srv.d crypto/x509v3/v3_utl.d crypto/ts/ts_rsp_print.d crypto/ts/ts_req_utils.d crypto/evp/e_sm4.d crypto/ct/ct_oct.d crypto/evp/evp_cnf.d test/testutil/format_output.d test/packettest.d crypto/aes/aes_cbc.d crypto/x509v3/v3_info.d crypto/evp/evp_err.d crypto/pkcs12/p12_p8d.d crypto/siphash/siphash.d crypto/asn1/x_pkey.d crypto/bio/b_addr.d crypto/rand/randfile.d crypto/pkcs12/p12_crpt.d crypto/ec/ecp_nistp224.d test/fatalerrtest.d crypto/engine/tb_asnmth.d crypto/aes/aes_ecb.d crypto/engine/eng_openssl.d test/buildtest_cms.d test/buildtest_modes.d test/ssl_cert_table_internal_test.d apps/bf_prefix.d crypto/siphash/siphash_pmeth.d test/pkey_meth_kdf_test.d
 
 GENERATED_MANDATORY=include/crypto/bn_conf.h include/crypto/dso_conf.h include/openssl/opensslconf.h
-GENERATED=apps/CA.pl apps/progs.h apps/tsget.pl crypto/aes/aesni-mb-x86_64.s crypto/aes/aesni-sha1-x86_64.s crypto/aes/aesni-sha256-x86_64.s crypto/aes/aesni-x86_64.s crypto/aes/vpaes-x86_64.s crypto/bn/rsaz-avx2.s crypto/bn/rsaz-x86_64.s crypto/bn/x86_64-gf2m.s crypto/bn/x86_64-mont.s crypto/bn/x86_64-mont5.s crypto/buildinf.h crypto/camellia/cmll-x86_64.s crypto/chacha/chacha-x86_64.s crypto/ec/ecp_nistz256-x86_64.s crypto/ec/x25519-x86_64.s crypto/md5/md5-x86_64.s crypto/modes/aesni-gcm-x86_64.s crypto/modes/ghash-x86_64.s crypto/poly1305/poly1305-x86_64.s crypto/rc4/rc4-md5-x86_64.s crypto/rc4/rc4-x86_64.s crypto/sha/keccak1600-x86_64.s crypto/sha/sha1-mb-x86_64.s crypto/sha/sha1-x86_64.s crypto/sha/sha256-mb-x86_64.s crypto/sha/sha256-x86_64.s crypto/sha/sha512-x86_64.s crypto/whrlpool/wp-x86_64.s crypto/x86_64cpuid.s engines/e_padlock-x86_64.s test/buildtest_aes.c test/buildtest_asn1.c test/buildtest_asn1t.c test/buildtest_async.c test/buildtest_bio.c test/buildtest_blowfish.c test/buildtest_bn.c test/buildtest_buffer.c test/buildtest_camellia.c test/buildtest_cast.c test/buildtest_cmac.c test/buildtest_cms.c test/buildtest_comp.c test/buildtest_conf.c test/buildtest_conf_api.c test/buildtest_crypto.c test/buildtest_ct.c test/buildtest_des.c test/buildtest_dh.c test/buildtest_dsa.c test/buildtest_dtls1.c test/buildtest_e_os2.c test/buildtest_ebcdic.c test/buildtest_ec.c test/buildtest_ecdh.c test/buildtest_ecdsa.c test/buildtest_engine.c test/buildtest_evp.c test/buildtest_hmac.c test/buildtest_idea.c test/buildtest_kdf.c test/buildtest_lhash.c test/buildtest_md4.c test/buildtest_md5.c test/buildtest_mdc2.c test/buildtest_modes.c test/buildtest_obj_mac.c test/buildtest_objects.c test/buildtest_ocsp.c test/buildtest_opensslv.c test/buildtest_ossl_typ.c test/buildtest_pem.c test/buildtest_pem2.c test/buildtest_pkcs12.c test/buildtest_pkcs7.c test/buildtest_rand.c test/buildtest_rand_drbg.c test/buildtest_rc2.c test/buildtest_rc4.c test/buildtest_ripemd.c test/buildtest_rsa.c test/buildtest_safestack.c test/buildtest_seed.c test/buildtest_sha.c test/buildtest_srp.c test/buildtest_srtp.c test/buildtest_ssl.c test/buildtest_ssl2.c test/buildtest_stack.c test/buildtest_store.c test/buildtest_symhacks.c test/buildtest_tls1.c test/buildtest_ts.c test/buildtest_txt_db.c test/buildtest_ui.c test/buildtest_whrlpool.c test/buildtest_x509.c test/buildtest_x509_vfy.c test/buildtest_x509v3.c tools/c_rehash util/shlib_wrap.sh
+GENERATED=apps/CA.pl apps/progs.h apps/tsget.pl crypto/aes/aesni-mb-x86_64.s crypto/aes/aesni-sha1-x86_64.s crypto/aes/aesni-sha256-x86_64.s crypto/aes/aesni-x86_64.s crypto/aes/vpaes-x86_64.s crypto/bn/rsaz-avx2.s crypto/bn/rsaz-x86_64.s crypto/bn/x86_64-gf2m.s crypto/bn/x86_64-mont.s crypto/bn/x86_64-mont5.s crypto/buildinf.h crypto/camellia/cmll-x86_64.s crypto/chacha/chacha-x86_64.s crypto/ec/ecp_nistz256-x86_64.s crypto/ec/x25519-x86_64.s crypto/md5/md5-x86_64.s crypto/modes/aesni-gcm-x86_64.s crypto/modes/ghash-x86_64.s crypto/poly1305/poly1305-x86_64.s crypto/rc4/rc4-md5-x86_64.s crypto/rc4/rc4-x86_64.s crypto/sha/keccak1600-x86_64.s crypto/sha/sha1-mb-x86_64.s crypto/sha/sha1-x86_64.s crypto/sha/sha256-mb-x86_64.s crypto/sha/sha256-x86_64.s crypto/sha/sha512-x86_64.s crypto/whrlpool/wp-x86_64.s crypto/x86_64cpuid.s engines/e_padlock-x86_64.s test/buildtest_aes.c test/buildtest_asn1.c test/buildtest_asn1t.c test/buildtest_async.c test/buildtest_bio.c test/buildtest_blowfish.c test/buildtest_bn.c test/buildtest_buffer.c test/buildtest_camellia.c test/buildtest_cast.c test/buildtest_cmac.c test/buildtest_cms.c test/buildtest_comp.c test/buildtest_conf.c test/buildtest_conf_api.c test/buildtest_crypto.c test/buildtest_ct.c test/buildtest_des.c test/buildtest_dh.c test/buildtest_dsa.c test/buildtest_dtls1.c test/buildtest_e_os2.c test/buildtest_ebcdic.c test/buildtest_ec.c test/buildtest_ecdh.c test/buildtest_ecdsa.c test/buildtest_engine.c test/buildtest_evp.c test/buildtest_hmac.c test/buildtest_idea.c test/buildtest_jafp.c test/buildtest_kdf.c test/buildtest_lhash.c test/buildtest_md4.c test/buildtest_md5.c test/buildtest_mdc2.c test/buildtest_modes.c test/buildtest_obj_mac.c test/buildtest_objects.c test/buildtest_ocsp.c test/buildtest_opensslv.c test/buildtest_ossl_typ.c test/buildtest_pem.c test/buildtest_pem2.c test/buildtest_pkcs12.c test/buildtest_pkcs7.c test/buildtest_rand.c test/buildtest_rand_drbg.c test/buildtest_rc2.c test/buildtest_rc4.c test/buildtest_ripemd.c test/buildtest_rsa.c test/buildtest_safestack.c test/buildtest_seed.c test/buildtest_sha.c test/buildtest_srp.c test/buildtest_srtp.c test/buildtest_ssl.c test/buildtest_ssl2.c test/buildtest_stack.c test/buildtest_store.c test/buildtest_symhacks.c test/buildtest_tls1.c test/buildtest_ts.c test/buildtest_txt_db.c test/buildtest_ui.c test/buildtest_whrlpool.c test/buildtest_x509.c test/buildtest_x509_vfy.c test/buildtest_x509v3.c tools/c_rehash util/shlib_wrap.sh
 
 INSTALL_LIBS=libcrypto.a libssl.a
 INSTALL_SHLIBS=
@@ -7571,6 +7571,21 @@ test/buildtest_idea.o: test/buildtest_idea.c
 	fi
 test/buildtest_idea.c: test/generate_buildtest.pl 
 	$(PERL) test/generate_buildtest.pl idea > $@
+test/buildtest_c_jafp: test/buildtest_jafp.o libssl.a libcrypto.a
+	rm -f test/buildtest_c_jafp
+	$${LDCMD:-$(CC)} $(BIN_CFLAGS) -L. $(BIN_LDFLAGS) \
+		-o test/buildtest_c_jafp test/buildtest_jafp.o \
+		 -lssl -lcrypto $(BIN_EX_LIBS)
+test/buildtest_jafp.o: test/buildtest_jafp.c
+	$(CC)  -Iinclude $(BIN_CFLAGS) $(BIN_CPPFLAGS) -MMD -MF test/buildtest_jafp.d.tmp -MT $@ -c -o $@ test/buildtest_jafp.c
+	@touch test/buildtest_jafp.d.tmp
+	@if cmp test/buildtest_jafp.d.tmp test/buildtest_jafp.d > /dev/null 2> /dev/null; then \
+		rm -f test/buildtest_jafp.d.tmp; \
+	else \
+		mv test/buildtest_jafp.d.tmp test/buildtest_jafp.d; \
+	fi
+test/buildtest_jafp.c: test/generate_buildtest.pl 
+	$(PERL) test/generate_buildtest.pl jafp > $@
 test/buildtest_c_kdf: test/buildtest_kdf.o libssl.a libcrypto.a
 	rm -f test/buildtest_c_kdf
 	$${LDCMD:-$(CC)} $(BIN_CFLAGS) -L. $(BIN_LDFLAGS) \
@@ -9600,10 +9615,11 @@ apps/apps.o: apps/apps.c include/openssl/err.h include/openssl/e_os2.h \
  include/openssl/ssl.h include/openssl/comp.h include/openssl/comperr.h \
  include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- apps/apps.h e_os.h include/internal/nelem.h include/openssl/txt_db.h \
- include/openssl/ocsp.h include/openssl/ocsperr.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h apps/apps.h e_os.h include/internal/nelem.h \
+ include/openssl/txt_db.h include/openssl/ocsp.h \
+ include/openssl/ocsperr.h
 apps/asn1pars.o: apps/asn1pars.c apps/apps.h e_os.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/e_os2.h include/openssl/crypto.h \
@@ -9701,9 +9717,9 @@ apps/ciphers.o: apps/ciphers.c apps/apps.h e_os.h \
  include/openssl/ocsperr.h apps/progs.h include/openssl/ssl.h \
  include/openssl/comp.h include/openssl/comperr.h include/openssl/hmac.h \
  include/openssl/async.h include/openssl/asyncerr.h include/openssl/ct.h \
- include/openssl/cterr.h include/openssl/sslerr.h include/openssl/ssl2.h \
- include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
- include/openssl/srtp.h
+ include/openssl/cterr.h include/openssl/sslerr.h include/openssl/jafp.h \
+ include/openssl/ssl2.h include/openssl/ssl3.h include/openssl/tls1.h \
+ include/openssl/dtls1.h include/openssl/srtp.h
 apps/cms.o: apps/cms.c apps/apps.h e_os.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/e_os2.h \
  include/openssl/crypto.h include/openssl/safestack.h \
@@ -9972,9 +9988,9 @@ apps/engine.o: apps/engine.c include/openssl/opensslconf.h \
  include/openssl/ocsperr.h apps/progs.h include/openssl/ssl.h \
  include/openssl/comp.h include/openssl/comperr.h include/openssl/hmac.h \
  include/openssl/async.h include/openssl/asyncerr.h include/openssl/ct.h \
- include/openssl/cterr.h include/openssl/sslerr.h include/openssl/ssl2.h \
- include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
- include/openssl/srtp.h include/openssl/store.h \
+ include/openssl/cterr.h include/openssl/sslerr.h include/openssl/jafp.h \
+ include/openssl/ssl2.h include/openssl/ssl3.h include/openssl/tls1.h \
+ include/openssl/dtls1.h include/openssl/srtp.h include/openssl/store.h \
  include/openssl/storeerr.h
 apps/errstr.o: apps/errstr.c apps/apps.h e_os.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
@@ -10002,9 +10018,9 @@ apps/errstr.o: apps/errstr.c apps/apps.h e_os.h \
  include/openssl/ocsperr.h apps/progs.h include/openssl/ssl.h \
  include/openssl/comp.h include/openssl/comperr.h include/openssl/hmac.h \
  include/openssl/async.h include/openssl/asyncerr.h include/openssl/ct.h \
- include/openssl/cterr.h include/openssl/sslerr.h include/openssl/ssl2.h \
- include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
- include/openssl/srtp.h
+ include/openssl/cterr.h include/openssl/sslerr.h include/openssl/jafp.h \
+ include/openssl/ssl2.h include/openssl/ssl3.h include/openssl/tls1.h \
+ include/openssl/dtls1.h include/openssl/srtp.h
 apps/gendsa.o: apps/gendsa.c include/openssl/opensslconf.h \
  include/openssl/opensslv.h apps/apps.h e_os.h include/openssl/e_os2.h \
  include/openssl/crypto.h include/openssl/safestack.h \
@@ -10128,8 +10144,9 @@ apps/ocsp.o: apps/ocsp.c include/openssl/opensslconf.h \
  include/openssl/ssl.h include/openssl/comp.h include/openssl/comperr.h \
  include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h
 apps/openssl.o: apps/openssl.c include/internal/cryptlib.h \
  include/openssl/crypto.h include/openssl/e_os2.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
@@ -10152,9 +10169,9 @@ apps/openssl.o: apps/openssl.c include/internal/cryptlib.h \
  include/openssl/pemerr.h include/openssl/ssl.h include/openssl/comp.h \
  include/openssl/comperr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/openssl/engine.h include/openssl/rand.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/openssl/engine.h include/openssl/rand.h \
  include/openssl/randerr.h include/openssl/ui.h include/openssl/uierr.h \
  include/openssl/engineerr.h apps/apps.h e_os.h include/openssl/txt_db.h \
  include/openssl/ocsp.h include/openssl/x509v3.h \
@@ -10524,9 +10541,9 @@ apps/s_cb.o: apps/s_cb.c apps/apps.h e_os.h include/openssl/opensslconf.h \
  include/openssl/ocsperr.h include/openssl/ssl.h include/openssl/comp.h \
  include/openssl/comperr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- apps/s_apps.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h apps/s_apps.h
 apps/s_client.o: apps/s_client.c e_os.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/e_os2.h \
  include/openssl/crypto.h include/openssl/safestack.h \
@@ -10553,10 +10570,10 @@ apps/s_client.o: apps/s_client.c e_os.h include/openssl/opensslconf.h \
  include/openssl/ocsperr.h apps/progs.h include/openssl/ssl.h \
  include/openssl/comp.h include/openssl/comperr.h include/openssl/hmac.h \
  include/openssl/async.h include/openssl/asyncerr.h include/openssl/ct.h \
- include/openssl/cterr.h include/openssl/sslerr.h include/openssl/ssl2.h \
- include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
- include/openssl/srtp.h include/openssl/srp.h apps/s_apps.h \
- apps/timeouts.h include/internal/sockets.h
+ include/openssl/cterr.h include/openssl/sslerr.h include/openssl/jafp.h \
+ include/openssl/ssl2.h include/openssl/ssl3.h include/openssl/tls1.h \
+ include/openssl/dtls1.h include/openssl/srtp.h include/openssl/srp.h \
+ apps/s_apps.h apps/timeouts.h include/internal/sockets.h
 apps/s_server.o: apps/s_server.c include/openssl/e_os2.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/async.h include/openssl/asyncerr.h \
@@ -10576,11 +10593,12 @@ apps/s_server.o: apps/s_server.c include/openssl/e_os2.h \
  include/openssl/x509_vfy.h include/openssl/lhash.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/ct.h \
- include/openssl/cterr.h include/openssl/sslerr.h include/openssl/ssl2.h \
- include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
- include/openssl/srtp.h apps/apps.h e_os.h include/internal/nelem.h \
- include/openssl/conf.h include/openssl/conferr.h \
- include/openssl/txt_db.h include/openssl/engine.h include/openssl/rand.h \
+ include/openssl/cterr.h include/openssl/sslerr.h include/openssl/jafp.h \
+ include/openssl/ssl2.h include/openssl/ssl3.h include/openssl/tls1.h \
+ include/openssl/dtls1.h include/openssl/srtp.h apps/apps.h e_os.h \
+ include/internal/nelem.h include/openssl/conf.h \
+ include/openssl/conferr.h include/openssl/txt_db.h \
+ include/openssl/engine.h include/openssl/rand.h \
  include/openssl/randerr.h include/openssl/ui.h include/openssl/uierr.h \
  include/openssl/err.h include/openssl/engineerr.h include/openssl/ocsp.h \
  include/openssl/x509v3.h include/openssl/x509v3err.h \
@@ -10612,9 +10630,10 @@ apps/s_socket.o: apps/s_socket.c include/openssl/opensslconf.h \
  include/openssl/ocsperr.h apps/s_apps.h include/openssl/ssl.h \
  include/openssl/comp.h include/openssl/comperr.h include/openssl/hmac.h \
  include/openssl/async.h include/openssl/asyncerr.h include/openssl/ct.h \
- include/openssl/cterr.h include/openssl/sslerr.h include/openssl/ssl2.h \
- include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
- include/openssl/srtp.h include/internal/sockets.h
+ include/openssl/cterr.h include/openssl/sslerr.h include/openssl/jafp.h \
+ include/openssl/ssl2.h include/openssl/ssl3.h include/openssl/tls1.h \
+ include/openssl/dtls1.h include/openssl/srtp.h \
+ include/internal/sockets.h
 apps/s_time.o: apps/s_time.c include/openssl/opensslconf.h \
  include/openssl/opensslv.h apps/apps.h e_os.h include/openssl/e_os2.h \
  include/openssl/crypto.h include/openssl/safestack.h \
@@ -10641,9 +10660,10 @@ apps/s_time.o: apps/s_time.c include/openssl/opensslconf.h \
  include/openssl/ocsperr.h apps/progs.h include/openssl/ssl.h \
  include/openssl/comp.h include/openssl/comperr.h include/openssl/hmac.h \
  include/openssl/async.h include/openssl/asyncerr.h include/openssl/ct.h \
- include/openssl/cterr.h include/openssl/sslerr.h include/openssl/ssl2.h \
- include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
- include/openssl/srtp.h apps/s_apps.h include/internal/sockets.h
+ include/openssl/cterr.h include/openssl/sslerr.h include/openssl/jafp.h \
+ include/openssl/ssl2.h include/openssl/ssl3.h include/openssl/tls1.h \
+ include/openssl/dtls1.h include/openssl/srtp.h apps/s_apps.h \
+ include/internal/sockets.h
 apps/sess_id.o: apps/sess_id.c apps/apps.h e_os.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/e_os2.h include/openssl/crypto.h \
@@ -10670,9 +10690,9 @@ apps/sess_id.o: apps/sess_id.c apps/apps.h e_os.h \
  include/openssl/ocsperr.h apps/progs.h include/openssl/ssl.h \
  include/openssl/comp.h include/openssl/comperr.h include/openssl/hmac.h \
  include/openssl/async.h include/openssl/asyncerr.h include/openssl/ct.h \
- include/openssl/cterr.h include/openssl/sslerr.h include/openssl/ssl2.h \
- include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
- include/openssl/srtp.h
+ include/openssl/cterr.h include/openssl/sslerr.h include/openssl/jafp.h \
+ include/openssl/ssl2.h include/openssl/ssl3.h include/openssl/tls1.h \
+ include/openssl/dtls1.h include/openssl/srtp.h
 apps/smime.o: apps/smime.c apps/apps.h e_os.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/e_os2.h include/openssl/crypto.h \
@@ -19743,9 +19763,9 @@ fuzz/asn1.o: fuzz/asn1.c include/openssl/asn1.h include/openssl/e_os2.h \
  include/openssl/comperr.h include/openssl/pem.h include/openssl/pemerr.h \
  include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- fuzz/fuzzer.h fuzz/rand.inc
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h fuzz/fuzzer.h fuzz/rand.inc
 fuzz/asn1parse.o: fuzz/asn1parse.c include/openssl/asn1.h \
  include/openssl/e_os2.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/bio.h \
@@ -19799,9 +19819,9 @@ fuzz/client.o: fuzz/client.c include/openssl/rand.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/openssl/err.h fuzz/fuzzer.h fuzz/rand.inc
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/openssl/err.h fuzz/fuzzer.h fuzz/rand.inc
 fuzz/cms.o: fuzz/cms.c include/openssl/bio.h include/openssl/e_os2.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/crypto.h include/openssl/safestack.h \
@@ -19884,9 +19904,9 @@ fuzz/server.o: fuzz/server.c include/openssl/rand.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/openssl/err.h fuzz/fuzzer.h fuzz/rand.inc
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/openssl/err.h fuzz/fuzzer.h fuzz/rand.inc
 fuzz/test-corpus.o: fuzz/test-corpus.c include/openssl/crypto.h \
  include/openssl/e_os2.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/safestack.h \
@@ -19932,10 +19952,10 @@ ssl/bio_ssl.o: ssl/bio_ssl.c include/openssl/crypto.h \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h
 ssl/d1_lib.o: ssl/d1_lib.c e_os.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/e_os2.h \
@@ -19958,10 +19978,10 @@ ssl/d1_lib.o: ssl/d1_lib.c e_os.h include/openssl/opensslconf.h \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h
 ssl/d1_msg.o: ssl/d1_msg.c ssl/ssl_local.h e_os.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
@@ -19983,10 +20003,10 @@ ssl/d1_msg.o: ssl/d1_msg.c ssl/ssl_local.h e_os.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h
 ssl/d1_srtp.o: ssl/d1_srtp.c include/openssl/objects.h \
  include/openssl/obj_mac.h include/openssl/bio.h include/openssl/e_os2.h \
@@ -20009,10 +20029,10 @@ ssl/d1_srtp.o: ssl/d1_srtp.c include/openssl/objects.h \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h
 ssl/methods.o: ssl/methods.c include/openssl/objects.h \
  include/openssl/obj_mac.h include/openssl/bio.h include/openssl/e_os2.h \
@@ -20035,10 +20055,10 @@ ssl/methods.o: ssl/methods.c include/openssl/objects.h \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h
 ssl/packet.o: ssl/packet.c include/internal/cryptlib.h \
  include/openssl/crypto.h include/openssl/e_os2.h \
@@ -20071,10 +20091,10 @@ ssl/pqueue.o: ssl/pqueue.c ssl/ssl_local.h e_os.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h
 ssl/record/dtls1_bitmap.o: ssl/record/dtls1_bitmap.c \
  ssl/record/../ssl_local.h e_os.h include/openssl/opensslconf.h \
@@ -20097,12 +20117,13 @@ ssl/record/dtls1_bitmap.o: ssl/record/dtls1_bitmap.c \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/../record/record.h ssl/record/../statem/statem.h \
- ssl/record/../packet_local.h include/internal/numbers.h \
- include/internal/dane.h include/internal/refcount.h \
- include/internal/tsan_assist.h ssl/record/record_local.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/../record/record.h \
+ ssl/record/../statem/statem.h ssl/record/../packet_local.h \
+ include/internal/numbers.h include/internal/dane.h \
+ include/internal/refcount.h include/internal/tsan_assist.h \
+ ssl/record/record_local.h
 ssl/record/rec_layer_d1.o: ssl/record/rec_layer_d1.c \
  ssl/record/../ssl_local.h e_os.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/e_os2.h \
@@ -20124,13 +20145,14 @@ ssl/record/rec_layer_d1.o: ssl/record/rec_layer_d1.c \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/../record/record.h ssl/record/../statem/statem.h \
- ssl/record/../packet_local.h include/internal/numbers.h \
- include/internal/dane.h include/internal/refcount.h \
- include/internal/tsan_assist.h ssl/record/record_local.h \
- ssl/record/../packet_local.h include/internal/cryptlib.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/../record/record.h \
+ ssl/record/../statem/statem.h ssl/record/../packet_local.h \
+ include/internal/numbers.h include/internal/dane.h \
+ include/internal/refcount.h include/internal/tsan_assist.h \
+ ssl/record/record_local.h ssl/record/../packet_local.h \
+ include/internal/cryptlib.h
 ssl/record/rec_layer_s3.o: ssl/record/rec_layer_s3.c \
  ssl/record/../ssl_local.h e_os.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/e_os2.h \
@@ -20152,14 +20174,14 @@ ssl/record/rec_layer_s3.o: ssl/record/rec_layer_s3.c \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/../record/record.h ssl/record/../statem/statem.h \
- ssl/record/../packet_local.h include/internal/numbers.h \
- include/internal/dane.h include/internal/refcount.h \
- include/internal/tsan_assist.h include/openssl/rand.h \
- include/openssl/randerr.h ssl/record/record_local.h \
- ssl/record/../packet_local.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/../record/record.h \
+ ssl/record/../statem/statem.h ssl/record/../packet_local.h \
+ include/internal/numbers.h include/internal/dane.h \
+ include/internal/refcount.h include/internal/tsan_assist.h \
+ include/openssl/rand.h include/openssl/randerr.h \
+ ssl/record/record_local.h ssl/record/../packet_local.h
 ssl/record/ssl3_buffer.o: ssl/record/ssl3_buffer.c \
  ssl/record/../ssl_local.h e_os.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/e_os2.h \
@@ -20181,12 +20203,13 @@ ssl/record/ssl3_buffer.o: ssl/record/ssl3_buffer.c \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/../record/record.h ssl/record/../statem/statem.h \
- ssl/record/../packet_local.h include/internal/numbers.h \
- include/internal/dane.h include/internal/refcount.h \
- include/internal/tsan_assist.h ssl/record/record_local.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/../record/record.h \
+ ssl/record/../statem/statem.h ssl/record/../packet_local.h \
+ include/internal/numbers.h include/internal/dane.h \
+ include/internal/refcount.h include/internal/tsan_assist.h \
+ ssl/record/record_local.h
 ssl/record/ssl3_record.o: ssl/record/ssl3_record.c \
  ssl/record/../ssl_local.h e_os.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/e_os2.h \
@@ -20208,14 +20231,15 @@ ssl/record/ssl3_record.o: ssl/record/ssl3_record.c \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/../record/record.h ssl/record/../statem/statem.h \
- ssl/record/../packet_local.h include/internal/numbers.h \
- include/internal/dane.h include/internal/refcount.h \
- include/internal/tsan_assist.h include/internal/constant_time.h \
- include/openssl/rand.h include/openssl/randerr.h \
- ssl/record/record_local.h include/internal/cryptlib.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/../record/record.h \
+ ssl/record/../statem/statem.h ssl/record/../packet_local.h \
+ include/internal/numbers.h include/internal/dane.h \
+ include/internal/refcount.h include/internal/tsan_assist.h \
+ include/internal/constant_time.h include/openssl/rand.h \
+ include/openssl/randerr.h ssl/record/record_local.h \
+ include/internal/cryptlib.h
 ssl/record/ssl3_record_tls13.o: ssl/record/ssl3_record_tls13.c \
  ssl/record/../ssl_local.h e_os.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/e_os2.h \
@@ -20237,13 +20261,13 @@ ssl/record/ssl3_record_tls13.o: ssl/record/ssl3_record_tls13.c \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/../record/record.h ssl/record/../statem/statem.h \
- ssl/record/../packet_local.h include/internal/numbers.h \
- include/internal/dane.h include/internal/refcount.h \
- include/internal/tsan_assist.h ssl/record/record_local.h \
- include/internal/cryptlib.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/../record/record.h \
+ ssl/record/../statem/statem.h ssl/record/../packet_local.h \
+ include/internal/numbers.h include/internal/dane.h \
+ include/internal/refcount.h include/internal/tsan_assist.h \
+ ssl/record/record_local.h include/internal/cryptlib.h
 ssl/s3_cbc.o: ssl/s3_cbc.c include/internal/constant_time.h \
  include/openssl/e_os2.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h ssl/ssl_local.h e_os.h \
@@ -20265,10 +20289,10 @@ ssl/s3_cbc.o: ssl/s3_cbc.c include/internal/constant_time.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h \
  include/internal/cryptlib.h include/openssl/md5.h
 ssl/s3_enc.o: ssl/s3_enc.c ssl/ssl_local.h e_os.h \
@@ -20291,10 +20315,10 @@ ssl/s3_enc.o: ssl/s3_enc.c ssl/ssl_local.h e_os.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h \
  include/openssl/md5.h include/internal/cryptlib.h
 ssl/s3_lib.o: ssl/s3_lib.c include/openssl/objects.h \
@@ -20317,10 +20341,10 @@ ssl/s3_lib.o: ssl/s3_lib.c include/openssl/objects.h \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h \
  include/openssl/md5.h include/openssl/rand.h include/openssl/randerr.h \
  include/internal/cryptlib.h
@@ -20344,10 +20368,10 @@ ssl/s3_msg.o: ssl/s3_msg.c ssl/ssl_local.h e_os.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h
 ssl/ssl_asn1.o: ssl/ssl_asn1.c ssl/ssl_local.h e_os.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
@@ -20369,10 +20393,10 @@ ssl/ssl_asn1.o: ssl/ssl_asn1.c ssl/ssl_local.h e_os.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h \
  include/openssl/asn1t.h
 ssl/ssl_cert.o: ssl/ssl_cert.c include/internal/nelem.h \
@@ -20399,10 +20423,10 @@ ssl/ssl_cert.o: ssl/ssl_cert.c include/internal/nelem.h \
  include/openssl/comp.h include/openssl/comperr.h include/openssl/err.h \
  include/openssl/ssl.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/tsan_assist.h ssl/ssl_cert_table.h \
  include/internal/thread_once.h
 ssl/ssl_ciph.o: ssl/ssl_ciph.c include/openssl/objects.h \
@@ -20429,12 +20453,13 @@ ssl/ssl_ciph.o: ssl/ssl_ciph.c include/openssl/objects.h \
  include/openssl/conferr.h include/internal/nelem.h ssl/ssl_local.h \
  e_os.h include/openssl/ssl.h include/openssl/hmac.h \
  include/openssl/async.h include/openssl/asyncerr.h include/openssl/ct.h \
- include/openssl/cterr.h include/openssl/sslerr.h include/openssl/ssl2.h \
- include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
- include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
- ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
- include/internal/refcount.h include/internal/tsan_assist.h \
- include/internal/thread_once.h include/internal/cryptlib.h
+ include/openssl/cterr.h include/openssl/sslerr.h include/openssl/jafp.h \
+ include/openssl/ssl2.h include/openssl/ssl3.h include/openssl/tls1.h \
+ include/openssl/dtls1.h include/openssl/srtp.h ssl/record/record.h \
+ ssl/statem/statem.h ssl/packet_local.h include/internal/numbers.h \
+ include/internal/dane.h include/internal/refcount.h \
+ include/internal/tsan_assist.h include/internal/thread_once.h \
+ include/internal/cryptlib.h
 ssl/ssl_conf.o: ssl/ssl_conf.c ssl/ssl_local.h e_os.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/e_os2.h include/openssl/crypto.h \
@@ -20455,10 +20480,10 @@ ssl/ssl_conf.o: ssl/ssl_conf.c ssl/ssl_local.h e_os.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h \
  include/openssl/conf.h include/openssl/conferr.h
 ssl/ssl_err.o: ssl/ssl_err.c include/openssl/err.h \
@@ -20489,10 +20514,10 @@ ssl/ssl_init.o: ssl/ssl_init.c e_os.h include/openssl/opensslconf.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h \
  include/internal/thread_once.h
 ssl/ssl_lib.o: ssl/ssl_lib.c ssl/ssl_local.h e_os.h \
@@ -20515,10 +20540,10 @@ ssl/ssl_lib.o: ssl/ssl_lib.c ssl/ssl_local.h e_os.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h \
  include/openssl/x509v3.h include/openssl/conf.h \
  include/openssl/conferr.h include/openssl/x509v3err.h \
@@ -20548,11 +20573,11 @@ ssl/ssl_mcnf.o: ssl/ssl_mcnf.c include/openssl/conf.h \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/ssl_local.h e_os.h include/internal/nelem.h include/openssl/err.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/ssl_local.h e_os.h include/internal/nelem.h \
+ include/openssl/err.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h \
  include/internal/sslconf.h
 ssl/ssl_rsa.o: ssl/ssl_rsa.c ssl/ssl_local.h e_os.h \
@@ -20575,10 +20600,10 @@ ssl/ssl_rsa.o: ssl/ssl_rsa.c ssl/ssl_local.h e_os.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h
 ssl/ssl_sess.o: ssl/ssl_sess.c include/openssl/rand.h \
  include/openssl/ossl_typ.h include/openssl/e_os2.h \
@@ -20605,10 +20630,10 @@ ssl/ssl_sess.o: ssl/ssl_sess.c include/openssl/rand.h \
  e_os.h include/openssl/comp.h include/openssl/comperr.h \
  include/openssl/ssl.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/tsan_assist.h ssl/statem/statem_local.h
 ssl/ssl_stat.o: ssl/ssl_stat.c ssl/ssl_local.h e_os.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
@@ -20630,10 +20655,10 @@ ssl/ssl_stat.o: ssl/ssl_stat.c ssl/ssl_local.h e_os.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h
 ssl/ssl_txt.o: ssl/ssl_txt.c include/openssl/buffer.h \
  include/openssl/ossl_typ.h include/openssl/e_os2.h \
@@ -20655,10 +20680,10 @@ ssl/ssl_txt.o: ssl/ssl_txt.c include/openssl/buffer.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h
 ssl/ssl_utst.o: ssl/ssl_utst.c ssl/ssl_local.h e_os.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
@@ -20680,10 +20705,10 @@ ssl/ssl_utst.o: ssl/ssl_utst.c ssl/ssl_local.h e_os.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h
 ssl/statem/extensions.o: ssl/statem/extensions.c include/internal/nelem.h \
  include/internal/cryptlib.h include/openssl/crypto.h \
@@ -20706,12 +20731,13 @@ ssl/statem/extensions.o: ssl/statem/extensions.c include/internal/nelem.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/statem/../record/record.h ssl/statem/../statem/statem.h \
- ssl/statem/../packet_local.h include/internal/numbers.h \
- include/internal/dane.h include/internal/refcount.h \
- include/internal/tsan_assist.h ssl/statem/statem_local.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/statem/../record/record.h \
+ ssl/statem/../statem/statem.h ssl/statem/../packet_local.h \
+ include/internal/numbers.h include/internal/dane.h \
+ include/internal/refcount.h include/internal/tsan_assist.h \
+ ssl/statem/statem_local.h
 ssl/statem/extensions_clnt.o: ssl/statem/extensions_clnt.c \
  include/openssl/ocsp.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/ossl_typ.h \
@@ -20737,13 +20763,13 @@ ssl/statem/extensions_clnt.o: ssl/statem/extensions_clnt.c \
  include/openssl/ssl.h include/openssl/pem.h include/openssl/pemerr.h \
  include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/statem/../record/record.h ssl/statem/../statem/statem.h \
- ssl/statem/../packet_local.h include/internal/numbers.h \
- include/internal/dane.h include/internal/refcount.h \
- include/internal/tsan_assist.h include/internal/cryptlib.h \
- ssl/statem/statem_local.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/statem/../record/record.h \
+ ssl/statem/../statem/statem.h ssl/statem/../packet_local.h \
+ include/internal/numbers.h include/internal/dane.h \
+ include/internal/refcount.h include/internal/tsan_assist.h \
+ include/internal/cryptlib.h ssl/statem/statem_local.h
 ssl/statem/extensions_cust.o: ssl/statem/extensions_cust.c \
  include/openssl/ct.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/ossl_typ.h \
@@ -20767,8 +20793,8 @@ ssl/statem/extensions_cust.o: ssl/statem/extensions_cust.c \
  include/openssl/ssl.h include/openssl/pem.h include/openssl/pemerr.h \
  include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/sslerr.h \
- include/openssl/ssl2.h include/openssl/ssl3.h include/openssl/tls1.h \
- include/openssl/dtls1.h include/openssl/srtp.h \
+ include/openssl/jafp.h include/openssl/ssl2.h include/openssl/ssl3.h \
+ include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
  ssl/statem/../record/record.h ssl/statem/../statem/statem.h \
  ssl/statem/../packet_local.h include/internal/numbers.h \
  include/internal/dane.h include/internal/refcount.h \
@@ -20799,13 +20825,13 @@ ssl/statem/extensions_srvr.o: ssl/statem/extensions_srvr.c \
  include/openssl/ssl.h include/openssl/pem.h include/openssl/pemerr.h \
  include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/statem/../record/record.h ssl/statem/../statem/statem.h \
- ssl/statem/../packet_local.h include/internal/numbers.h \
- include/internal/dane.h include/internal/refcount.h \
- include/internal/tsan_assist.h ssl/statem/statem_local.h \
- include/internal/cryptlib.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/statem/../record/record.h \
+ ssl/statem/../statem/statem.h ssl/statem/../packet_local.h \
+ include/internal/numbers.h include/internal/dane.h \
+ include/internal/refcount.h include/internal/tsan_assist.h \
+ ssl/statem/statem_local.h include/internal/cryptlib.h
 ssl/statem/statem.o: ssl/statem/statem.c include/internal/cryptlib.h \
  include/openssl/crypto.h include/openssl/e_os2.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
@@ -20828,12 +20854,13 @@ ssl/statem/statem.o: ssl/statem/statem.c include/internal/cryptlib.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/statem/../record/record.h ssl/statem/../statem/statem.h \
- ssl/statem/../packet_local.h include/internal/numbers.h \
- include/internal/dane.h include/internal/refcount.h \
- include/internal/tsan_assist.h ssl/statem/statem_local.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/statem/../record/record.h \
+ ssl/statem/../statem/statem.h ssl/statem/../packet_local.h \
+ include/internal/numbers.h include/internal/dane.h \
+ include/internal/refcount.h include/internal/tsan_assist.h \
+ ssl/statem/statem_local.h
 ssl/statem/statem_clnt.o: ssl/statem/statem_clnt.c \
  ssl/statem/../ssl_local.h e_os.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/e_os2.h \
@@ -20855,15 +20882,16 @@ ssl/statem/statem_clnt.o: ssl/statem/statem_clnt.c \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/statem/../record/record.h ssl/statem/../statem/statem.h \
- ssl/statem/../packet_local.h include/internal/numbers.h \
- include/internal/dane.h include/internal/refcount.h \
- include/internal/tsan_assist.h ssl/statem/statem_local.h \
- include/openssl/rand.h include/openssl/randerr.h include/openssl/md5.h \
- include/openssl/engine.h include/openssl/ui.h include/openssl/uierr.h \
- include/openssl/engineerr.h include/internal/cryptlib.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/statem/../record/record.h \
+ ssl/statem/../statem/statem.h ssl/statem/../packet_local.h \
+ include/internal/numbers.h include/internal/dane.h \
+ include/internal/refcount.h include/internal/tsan_assist.h \
+ ssl/statem/statem_local.h include/openssl/rand.h \
+ include/openssl/randerr.h include/openssl/md5.h include/openssl/engine.h \
+ include/openssl/ui.h include/openssl/uierr.h include/openssl/engineerr.h \
+ include/internal/cryptlib.h
 ssl/statem/statem_dtls.o: ssl/statem/statem_dtls.c \
  ssl/statem/../ssl_local.h e_os.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/e_os2.h \
@@ -20885,13 +20913,13 @@ ssl/statem/statem_dtls.o: ssl/statem/statem_dtls.c \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/statem/../record/record.h ssl/statem/../statem/statem.h \
- ssl/statem/../packet_local.h include/internal/numbers.h \
- include/internal/dane.h include/internal/refcount.h \
- include/internal/tsan_assist.h ssl/statem/statem_local.h \
- include/internal/cryptlib.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/statem/../record/record.h \
+ ssl/statem/../statem/statem.h ssl/statem/../packet_local.h \
+ include/internal/numbers.h include/internal/dane.h \
+ include/internal/refcount.h include/internal/tsan_assist.h \
+ ssl/statem/statem_local.h include/internal/cryptlib.h
 ssl/statem/statem_lib.o: ssl/statem/statem_lib.c \
  ssl/statem/../ssl_local.h e_os.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/e_os2.h \
@@ -20913,13 +20941,13 @@ ssl/statem/statem_lib.o: ssl/statem/statem_lib.c \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/statem/../record/record.h ssl/statem/../statem/statem.h \
- ssl/statem/../packet_local.h include/internal/numbers.h \
- include/internal/dane.h include/internal/refcount.h \
- include/internal/tsan_assist.h ssl/statem/statem_local.h \
- include/internal/cryptlib.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/statem/../record/record.h \
+ ssl/statem/../statem/statem.h ssl/statem/../packet_local.h \
+ include/internal/numbers.h include/internal/dane.h \
+ include/internal/refcount.h include/internal/tsan_assist.h \
+ ssl/statem/statem_local.h include/internal/cryptlib.h
 ssl/statem/statem_srvr.o: ssl/statem/statem_srvr.c \
  ssl/statem/../ssl_local.h e_os.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/e_os2.h \
@@ -20941,15 +20969,15 @@ ssl/statem/statem_srvr.o: ssl/statem/statem_srvr.c \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/statem/../record/record.h ssl/statem/../statem/statem.h \
- ssl/statem/../packet_local.h include/internal/numbers.h \
- include/internal/dane.h include/internal/refcount.h \
- include/internal/tsan_assist.h ssl/statem/statem_local.h \
- include/internal/constant_time.h include/internal/cryptlib.h \
- include/openssl/rand.h include/openssl/randerr.h include/openssl/md5.h \
- include/openssl/asn1t.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/statem/../record/record.h \
+ ssl/statem/../statem/statem.h ssl/statem/../packet_local.h \
+ include/internal/numbers.h include/internal/dane.h \
+ include/internal/refcount.h include/internal/tsan_assist.h \
+ ssl/statem/statem_local.h include/internal/constant_time.h \
+ include/internal/cryptlib.h include/openssl/rand.h \
+ include/openssl/randerr.h include/openssl/md5.h include/openssl/asn1t.h
 ssl/t1_enc.o: ssl/t1_enc.c ssl/ssl_local.h e_os.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/e_os2.h include/openssl/crypto.h \
@@ -20970,10 +20998,10 @@ ssl/t1_enc.o: ssl/t1_enc.c ssl/ssl_local.h e_os.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h \
  include/openssl/kdf.h include/openssl/kdferr.h include/openssl/rand.h \
  include/openssl/randerr.h
@@ -21001,10 +21029,10 @@ ssl/t1_lib.o: ssl/t1_lib.c include/openssl/objects.h \
  include/openssl/err.h include/openssl/ssl.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h
 ssl/t1_trce.o: ssl/t1_trce.c ssl/ssl_local.h e_os.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
@@ -21026,10 +21054,10 @@ ssl/t1_trce.o: ssl/t1_trce.c ssl/ssl_local.h e_os.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h
 ssl/tls13_enc.o: ssl/tls13_enc.c ssl/ssl_local.h e_os.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
@@ -21051,10 +21079,10 @@ ssl/tls13_enc.o: ssl/tls13_enc.c ssl/ssl_local.h e_os.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h \
  include/internal/cryptlib.h include/openssl/kdf.h \
  include/openssl/kdferr.h
@@ -21079,10 +21107,10 @@ ssl/tls_srp.o: ssl/tls_srp.c include/openssl/crypto.h \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- ssl/record/record.h ssl/statem/statem.h ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h ssl/record/record.h ssl/statem/statem.h \
+ ssl/packet_local.h include/internal/numbers.h include/internal/dane.h \
  include/internal/refcount.h include/internal/tsan_assist.h \
  include/openssl/srp.h
 test/aborttest.o: test/aborttest.c include/openssl/crypto.h \
@@ -21183,9 +21211,9 @@ test/asynciotest.o: test/asynciotest.c include/openssl/ssl.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/openssl/err.h test/../ssl/packet_local.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/openssl/err.h test/../ssl/packet_local.h \
  include/internal/numbers.h test/ssltestlib.h test/testutil.h
 test/asynctest.o: test/asynctest.c include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/symhacks.h \
@@ -21212,10 +21240,10 @@ test/bad_dtls_test.o: test/bad_dtls_test.c include/openssl/opensslconf.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/openssl/err.h include/openssl/rand.h include/openssl/randerr.h \
- include/openssl/kdf.h include/openssl/kdferr.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/openssl/err.h include/openssl/rand.h \
+ include/openssl/randerr.h include/openssl/kdf.h include/openssl/kdferr.h \
  test/../ssl/packet_local.h include/internal/numbers.h \
  include/internal/nelem.h test/testutil.h
 test/bftest.o: test/bftest.c include/openssl/opensslconf.h \
@@ -21496,6 +21524,9 @@ test/buildtest_hmac.o: test/buildtest_hmac.c \
 test/buildtest_idea.o: test/buildtest_idea.c \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/idea.h
+test/buildtest_jafp.o: test/buildtest_jafp.c \
+ include/openssl/opensslconf.h include/openssl/opensslv.h \
+ include/openssl/jafp.h
 test/buildtest_kdf.o: test/buildtest_kdf.c include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/kdf.h \
  include/openssl/kdferr.h include/openssl/symhacks.h \
@@ -21664,8 +21695,8 @@ test/buildtest_srtp.o: test/buildtest_srtp.c \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h
 test/buildtest_ssl.o: test/buildtest_ssl.c include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/ssl.h include/openssl/e_os2.h \
  include/openssl/comp.h include/openssl/crypto.h \
@@ -21685,8 +21716,9 @@ test/buildtest_ssl.o: test/buildtest_ssl.c include/openssl/opensslconf.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h
 test/buildtest_ssl2.o: test/buildtest_ssl2.c \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/ssl2.h
@@ -21871,12 +21903,12 @@ test/cipher_overhead_test.o: test/cipher_overhead_test.c \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- test/../ssl/record/record.h test/../ssl/statem/statem.h \
- test/../ssl/packet_local.h include/internal/numbers.h \
- include/internal/dane.h include/internal/refcount.h \
- include/internal/tsan_assist.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h test/../ssl/record/record.h \
+ test/../ssl/statem/statem.h test/../ssl/packet_local.h \
+ include/internal/numbers.h include/internal/dane.h \
+ include/internal/refcount.h include/internal/tsan_assist.h
 test/cipherbytes_test.o: test/cipherbytes_test.c \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/err.h include/openssl/e_os2.h include/openssl/ossl_typ.h \
@@ -21897,9 +21929,9 @@ test/cipherbytes_test.o: test/cipherbytes_test.c \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/internal/nelem.h test/testutil.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/internal/nelem.h test/testutil.h
 test/cipherlist_test.o: test/cipherlist_test.c \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/err.h include/openssl/e_os2.h include/openssl/ossl_typ.h \
@@ -21920,9 +21952,9 @@ test/cipherlist_test.o: test/cipherlist_test.c \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/internal/nelem.h test/testutil.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/internal/nelem.h test/testutil.h
 test/ciphername_test.o: test/ciphername_test.c \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/err.h include/openssl/e_os2.h include/openssl/ossl_typ.h \
@@ -21943,9 +21975,9 @@ test/ciphername_test.o: test/ciphername_test.c \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/internal/nelem.h test/testutil.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/internal/nelem.h test/testutil.h
 test/clienthellotest.o: test/clienthellotest.c \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/bio.h include/openssl/e_os2.h include/openssl/crypto.h \
@@ -21966,9 +21998,9 @@ test/clienthellotest.o: test/clienthellotest.c \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/openssl/err.h test/../ssl/packet_local.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/openssl/err.h test/../ssl/packet_local.h \
  include/internal/numbers.h test/testutil.h
 test/cmactest.o: test/cmactest.c include/internal/nelem.h \
  include/openssl/cmac.h include/openssl/evp.h \
@@ -22123,13 +22155,13 @@ test/danetest.o: test/danetest.c include/openssl/crypto.h \
  include/openssl/comperr.h include/openssl/pem.h include/openssl/pemerr.h \
  include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/openssl/err.h include/openssl/conf.h include/openssl/conferr.h \
- include/openssl/engine.h include/openssl/rand.h \
- include/openssl/randerr.h include/openssl/ui.h include/openssl/uierr.h \
- include/openssl/engineerr.h test/testutil.h include/internal/nelem.h \
- include/internal/dane.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/openssl/err.h include/openssl/conf.h \
+ include/openssl/conferr.h include/openssl/engine.h \
+ include/openssl/rand.h include/openssl/randerr.h include/openssl/ui.h \
+ include/openssl/uierr.h include/openssl/engineerr.h test/testutil.h \
+ include/internal/nelem.h include/internal/dane.h
 test/destest.o: test/destest.c include/openssl/e_os2.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h test/testutil.h \
  include/openssl/err.h include/openssl/ossl_typ.h include/openssl/bio.h \
@@ -22227,13 +22259,14 @@ test/dtls_mtu_test.o: test/dtls_mtu_test.c include/openssl/dtls1.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/srtp.h include/openssl/err.h \
- test/ssltestlib.h test/testutil.h test/../ssl/ssl_local.h e_os.h \
- include/internal/nelem.h test/../ssl/record/record.h \
- test/../ssl/statem/statem.h test/../ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
- include/internal/refcount.h include/internal/tsan_assist.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/srtp.h \
+ include/openssl/err.h test/ssltestlib.h test/testutil.h \
+ test/../ssl/ssl_local.h e_os.h include/internal/nelem.h \
+ test/../ssl/record/record.h test/../ssl/statem/statem.h \
+ test/../ssl/packet_local.h include/internal/numbers.h \
+ include/internal/dane.h include/internal/refcount.h \
+ include/internal/tsan_assist.h
 test/dtlstest.o: test/dtlstest.c include/openssl/bio.h \
  include/openssl/e_os2.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/crypto.h \
@@ -22254,9 +22287,10 @@ test/dtlstest.o: test/dtlstest.c include/openssl/bio.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/openssl/err.h test/ssltestlib.h test/testutil.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/openssl/err.h test/ssltestlib.h \
+ test/testutil.h
 test/dtlsv1listentest.o: test/dtlsv1listentest.c include/openssl/ssl.h \
  include/openssl/e_os2.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/comp.h \
@@ -22277,10 +22311,10 @@ test/dtlsv1listentest.o: test/dtlsv1listentest.c include/openssl/ssl.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/openssl/err.h include/openssl/conf.h include/openssl/conferr.h \
- include/internal/nelem.h test/testutil.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/openssl/err.h include/openssl/conf.h \
+ include/openssl/conferr.h include/internal/nelem.h test/testutil.h
 test/ec_internal_test.o: test/ec_internal_test.c include/internal/nelem.h \
  test/testutil.h include/openssl/err.h include/openssl/e_os2.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
@@ -22444,9 +22478,10 @@ test/fatalerrtest.o: test/fatalerrtest.c include/openssl/ssl.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/openssl/err.h test/ssltestlib.h test/testutil.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/openssl/err.h test/ssltestlib.h \
+ test/testutil.h
 test/gmdifftest.o: test/gmdifftest.c include/openssl/crypto.h \
  include/openssl/e_os2.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/safestack.h \
@@ -22474,9 +22509,10 @@ test/gosttest.o: test/gosttest.c test/ssltestlib.h include/openssl/ssl.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- test/testutil.h include/openssl/err.h include/internal/nelem.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h test/testutil.h include/openssl/err.h \
+ include/internal/nelem.h
 test/handshake_helper.o: test/handshake_helper.c include/openssl/bio.h \
  include/openssl/e_os2.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/crypto.h \
@@ -22497,10 +22533,10 @@ test/handshake_helper.o: test/handshake_helper.c include/openssl/bio.h \
  include/openssl/comperr.h include/openssl/pem.h include/openssl/pemerr.h \
  include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/openssl/srp.h test/../ssl/ssl_local.h e_os.h \
- include/internal/nelem.h include/openssl/err.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/openssl/srp.h test/../ssl/ssl_local.h \
+ e_os.h include/internal/nelem.h include/openssl/err.h \
  test/../ssl/record/record.h test/../ssl/statem/statem.h \
  test/../ssl/packet_local.h include/internal/numbers.h \
  include/internal/dane.h include/internal/refcount.h \
@@ -22741,9 +22777,9 @@ test/recordlentest.o: test/recordlentest.c test/ssltestlib.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- test/testutil.h include/openssl/err.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h test/testutil.h include/openssl/err.h
 test/rsa_complex.o: test/rsa_complex.c include/openssl/rsa.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/asn1.h include/openssl/e_os2.h include/openssl/bio.h \
@@ -22809,9 +22845,9 @@ test/servername_test.o: test/servername_test.c \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/openssl/err.h test/../ssl/packet_local.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/openssl/err.h test/../ssl/packet_local.h \
  include/internal/numbers.h test/testutil.h include/internal/nelem.h \
  test/ssltestlib.h
 test/siphash_internal_test.o: test/siphash_internal_test.c \
@@ -22873,14 +22909,14 @@ test/ssl_cert_table_internal_test.o: test/ssl_cert_table_internal_test.c \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- test/testutil.h include/openssl/err.h include/internal/nelem.h \
- test/../ssl/ssl_local.h e_os.h test/../ssl/record/record.h \
- test/../ssl/statem/statem.h test/../ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
- include/internal/refcount.h include/internal/tsan_assist.h \
- test/../ssl/ssl_cert_table.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h test/testutil.h include/openssl/err.h \
+ include/internal/nelem.h test/../ssl/ssl_local.h e_os.h \
+ test/../ssl/record/record.h test/../ssl/statem/statem.h \
+ test/../ssl/packet_local.h include/internal/numbers.h \
+ include/internal/dane.h include/internal/refcount.h \
+ include/internal/tsan_assist.h test/../ssl/ssl_cert_table.h
 test/ssl_ctx_test.o: test/ssl_ctx_test.c test/testutil.h \
  include/openssl/err.h include/openssl/e_os2.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
@@ -22902,8 +22938,9 @@ test/ssl_ctx_test.o: test/ssl_ctx_test.c test/testutil.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h
 test/ssl_test.o: test/ssl_test.c include/openssl/conf.h \
  include/openssl/bio.h include/openssl/e_os2.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
@@ -22925,9 +22962,10 @@ test/ssl_test.o: test/ssl_test.c include/openssl/conf.h \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- test/handshake_helper.h test/ssl_test_ctx.h test/testutil.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h test/handshake_helper.h test/ssl_test_ctx.h \
+ test/testutil.h
 test/ssl_test_ctx.o: test/ssl_test_ctx.c include/openssl/e_os2.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/crypto.h include/openssl/safestack.h \
@@ -22949,9 +22987,9 @@ test/ssl_test_ctx.o: test/ssl_test_ctx.c include/openssl/e_os2.h \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- test/testutil.h include/openssl/err.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h test/testutil.h include/openssl/err.h
 test/ssl_test_ctx_test.o: test/ssl_test_ctx_test.c \
  include/internal/nelem.h test/ssl_test_ctx.h include/openssl/conf.h \
  include/openssl/bio.h include/openssl/e_os2.h \
@@ -22974,9 +23012,9 @@ test/ssl_test_ctx_test.o: test/ssl_test_ctx_test.c \
  include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- test/testutil.h include/openssl/err.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h test/testutil.h include/openssl/err.h
 test/sslapitest.o: test/sslapitest.c include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/bio.h include/openssl/e_os2.h \
  include/openssl/crypto.h include/openssl/safestack.h \
@@ -22996,17 +23034,18 @@ test/sslapitest.o: test/sslapitest.c include/openssl/opensslconf.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/openssl/ocsp.h include/openssl/x509v3.h include/openssl/conf.h \
- include/openssl/conferr.h include/openssl/x509v3err.h \
- include/openssl/ocsperr.h include/openssl/srp.h include/openssl/txt_db.h \
- include/openssl/aes.h test/ssltestlib.h test/testutil.h \
- include/openssl/err.h test/testutil/output.h include/internal/nelem.h \
- test/../ssl/ssl_local.h e_os.h test/../ssl/record/record.h \
- test/../ssl/statem/statem.h test/../ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
- include/internal/refcount.h include/internal/tsan_assist.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/openssl/ocsp.h include/openssl/x509v3.h \
+ include/openssl/conf.h include/openssl/conferr.h \
+ include/openssl/x509v3err.h include/openssl/ocsperr.h \
+ include/openssl/srp.h include/openssl/txt_db.h include/openssl/aes.h \
+ test/ssltestlib.h test/testutil.h include/openssl/err.h \
+ test/testutil/output.h include/internal/nelem.h test/../ssl/ssl_local.h \
+ e_os.h test/../ssl/record/record.h test/../ssl/statem/statem.h \
+ test/../ssl/packet_local.h include/internal/numbers.h \
+ include/internal/dane.h include/internal/refcount.h \
+ include/internal/tsan_assist.h
 test/sslbuffertest.o: test/sslbuffertest.c include/openssl/ssl.h \
  include/openssl/e_os2.h include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/comp.h \
@@ -23027,9 +23066,9 @@ test/sslbuffertest.o: test/sslbuffertest.c include/openssl/ssl.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/openssl/err.h test/../ssl/packet_local.h \
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/openssl/err.h test/../ssl/packet_local.h \
  include/internal/numbers.h test/ssltestlib.h test/testutil.h
 test/sslcorrupttest.o: test/sslcorrupttest.c test/ssltestlib.h \
  include/openssl/ssl.h include/openssl/e_os2.h \
@@ -23051,9 +23090,9 @@ test/sslcorrupttest.o: test/sslcorrupttest.c test/ssltestlib.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- test/testutil.h include/openssl/err.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h test/testutil.h include/openssl/err.h
 test/ssltest_old.o: test/ssltest_old.c e_os.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
  include/openssl/e_os2.h include/openssl/crypto.h \
@@ -23077,9 +23116,10 @@ test/ssltest_old.o: test/ssltest_old.c e_os.h \
  include/openssl/comperr.h include/openssl/pem.h include/openssl/pemerr.h \
  include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- include/openssl/err.h include/openssl/rand.h include/openssl/randerr.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h include/openssl/err.h include/openssl/rand.h \
+ include/openssl/randerr.h
 test/ssltestlib.o: test/ssltestlib.c include/internal/nelem.h \
  test/ssltestlib.h include/openssl/ssl.h include/openssl/e_os2.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
@@ -23100,9 +23140,9 @@ test/ssltestlib.o: test/ssltestlib.c include/internal/nelem.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- test/testutil.h include/openssl/err.h e_os.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h test/testutil.h include/openssl/err.h e_os.h
 test/stack_test.o: test/stack_test.c include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/safestack.h \
  include/openssl/stack.h include/openssl/e_os2.h include/openssl/err.h \
@@ -23131,9 +23171,9 @@ test/sysdefaulttest.o: test/sysdefaulttest.c \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- test/testutil.h include/openssl/err.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h test/testutil.h include/openssl/err.h
 test/test_test.o: test/test_test.c include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/err.h include/openssl/e_os2.h \
  include/openssl/ossl_typ.h include/openssl/bio.h \
@@ -23291,10 +23331,11 @@ test/tls13ccstest.o: test/tls13ccstest.c include/openssl/ssl.h \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- test/ssltestlib.h test/testutil.h include/openssl/err.h \
- test/../ssl/packet_local.h include/internal/numbers.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h test/ssltestlib.h test/testutil.h \
+ include/openssl/err.h test/../ssl/packet_local.h \
+ include/internal/numbers.h
 test/tls13encryptiontest.o: test/tls13encryptiontest.c \
  include/openssl/ssl.h include/openssl/e_os2.h \
  include/openssl/opensslconf.h include/openssl/opensslv.h \
@@ -23315,14 +23356,15 @@ test/tls13encryptiontest.o: test/tls13encryptiontest.c \
  include/openssl/pkcs7.h include/openssl/pkcs7err.h include/openssl/pem.h \
  include/openssl/pemerr.h include/openssl/hmac.h include/openssl/async.h \
  include/openssl/asyncerr.h include/openssl/ct.h include/openssl/cterr.h \
- include/openssl/sslerr.h include/openssl/ssl2.h include/openssl/ssl3.h \
- include/openssl/tls1.h include/openssl/dtls1.h include/openssl/srtp.h \
- test/../ssl/ssl_local.h e_os.h include/internal/nelem.h \
- include/openssl/err.h test/../ssl/record/record.h \
- test/../ssl/statem/statem.h test/../ssl/packet_local.h \
- include/internal/numbers.h include/internal/dane.h \
- include/internal/refcount.h include/internal/tsan_assist.h \
- test/../ssl/record/record_local.h test/testutil.h
+ include/openssl/sslerr.h include/openssl/jafp.h include/openssl/ssl2.h \
+ include/openssl/ssl3.h include/openssl/tls1.h include/openssl/dtls1.h \
+ include/openssl/srtp.h test/../ssl/ssl_local.h e_os.h \
+ include/internal/nelem.h include/openssl/err.h \
+ test/../ssl/record/record.h test/../ssl/statem/statem.h \
+ test/../ssl/packet_local.h include/internal/numbers.h \
+ include/internal/dane.h include/internal/refcount.h \
+ include/internal/tsan_assist.h test/../ssl/record/record_local.h \
+ test/testutil.h
 test/uitest.o: test/uitest.c include/openssl/opensslconf.h \
  include/openssl/opensslv.h include/openssl/err.h include/openssl/e_os2.h \
  include/openssl/ossl_typ.h include/openssl/bio.h \

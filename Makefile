@@ -53,7 +53,7 @@ openssl: check-dirs
 		--prefix=$(OPENSSL_BUILD_DIR) \
 		--openssldir=$(OPENSSL_BUILD_DIR)/ssl \
 		no-shared \
-		zlib \
+		no-zlib \
 		-fPIC
 	cd $(OPENSSL_DIR) && \
 	make -j$(MAKE_JOBS) && \
