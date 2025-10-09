@@ -119,6 +119,21 @@ struct ngx_ssl_connection_s {
     unsigned                    in_ocsp:1;
     unsigned                    early_preread:1;
     unsigned                    write_blocked:1;
+
+    // 握手时获得的原始握手数据
+    jafp_origin_data_t  jafp_data;
+    int jafp_valid;
+
+    // ja3相关
+    ngx_str_t          ja3_data;  // 原始字符串
+    ngx_str_t          ja3_fp;   // md5结果
+
+    // ja4相关
+    ngx_str_t         ja4_header;   // head部分字符串
+    ngx_str_t         ja4_cipher; // cipher部分字符串
+    ngx_str_t         ja4_ext;    // ext部分字符串
+    ngx_str_t         ja4_fp;     // hash&组合的结果
+
 };
 
 

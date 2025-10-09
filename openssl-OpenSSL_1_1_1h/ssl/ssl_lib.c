@@ -5636,3 +5636,138 @@ void SSL_set_allow_early_data_cb(SSL *s,
     s->allow_early_data_cb = cb;
     s->allow_early_data_cb_data = arg;
 }
+
+// SSL_client_hello_get_ja_data ssl侧计算需要分配的空间长度、计算数据
+// t = 0为计算长度，t = 1为填入数据
+int SSL_client_hello_get_ja_data(SSL *s, jafp_origin_data_t *jafp_data, int t) {
+    RAW_EXTENSION *ext;
+    size_t i, num;
+    if (s->clienthello == NULL || jafp_data == NULL){
+        return -1;
+    }
+
+    /* 仅计算长度 */
+    if (t == 0) {
+        jafp_data->cipher_len = PACKET_remaining(&s->clienthello->ciphersuites);
+        num = 0; // 扩展类型个数
+        for (i = 0; i < s->clienthello->pre_proc_exts_len; i++) {
+            ext = s->clienthello->pre_proc_exts + i;
+            if (ext->present) {
+                switch (ext->type) {
+                    case TLSEXT_TYPE_supported_groups:
+                        jafp_data->groups_len = PACKET_remaining(&ext->data);
+                        break;
+                    case TLSEXT_TYPE_ec_point_formats:
+                        jafp_data->formats_len = PACKET_remaining(&ext->data);
+                        break;
+                    case TLSEXT_TYPE_signature_algorithms:
+                        jafp_data->algorithms_len = PACKET_remaining(&ext->data);
+                        break;
+                    case TLSEXT_TYPE_application_layer_protocol_negotiation:
+                        jafp_data->alpn_len = PACKET_remaining(&ext->data);
+                        break;
+                }
+                ++num;
+            }
+        }
+        jafp_data->ext_len = num;
+        return 0;
+    }
+
+    /* 填入数据 */ 
+
+    // tls 版本
+    jafp_data->tls_version = (uint16_t)s->clienthello->legacy_version;
+
+    // sni预填
+    jafp_data->sni = 'i';
+
+    // 加密套件
+    if (jafp_data->cipher_len != PACKET_remaining(&s->clienthello->ciphersuites) ||
+        jafp_data->cipher_data == NULL) {
+        return -1;
+    } else {
+        memcpy(jafp_data->cipher_data, PACKET_data(&s->clienthello->ciphersuites), jafp_data->cipher_len);
+    }
+    
+    // 开始遍历扩展
+    for (i = 0; i < s->clienthello->pre_proc_exts_len; i++) {
+        ext = s->clienthello->pre_proc_exts + i;
+        if (ext->present) {
+            if (ext->received_order >= num)
+                break;
+            switch (ext->type) {
+                // groups
+                case TLSEXT_TYPE_supported_groups:
+                    if (jafp_data->groups_len != PACKET_remaining(&ext->data) ||
+                        jafp_data->groups == NULL) {
+                        return -1;
+                    } else {
+                        memcpy(jafp_data->groups, PACKET_data(&ext->data), jafp_data->groups_len);
+                    }
+                    break;
+                // 支持的椭圆曲线点格式
+                case TLSEXT_TYPE_ec_point_formats:
+                    if (jafp_data->formats_len != PACKET_remaining(&ext->data) ||
+                        jafp_data->formats == NULL) {
+                        return -1;
+                    } else {
+                        memcpy(jafp_data->formats, PACKET_data(&ext->data), jafp_data->formats_len);
+                    }
+                    break;
+                // 支持的签名算法
+                case TLSEXT_TYPE_signature_algorithms:
+                    if (jafp_data->algorithms_len != PACKET_remaining(&ext->data) ||
+                        jafp_data->algorithms == NULL) {
+                        return -1;
+                    } else {
+                        memcpy(jafp_data->algorithms, PACKET_data(&ext->data), jafp_data->algorithms_len);
+                    }
+                    break;
+                // alpn
+                case TLSEXT_TYPE_application_layer_protocol_negotiation:
+                    if (jafp_data->alpn_len != PACKET_remaining(&ext->data) ||
+                        jafp_data->alpn == NULL) {
+                        return -1;
+                    } else {
+                        memcpy(jafp_data->alpn, PACKET_data(&ext->data), jafp_data->alpn_len);
+                    }
+                    break;
+                // server_name字段用于判断sni
+                case TLSEXT_TYPE_server_name:
+                    jafp_data->sni = 'd';
+                    break;
+                // 支持的最高版本
+                case TLSEXT_TYPE_supported_versions:
+                    {
+                        const unsigned char *data = PACKET_data(&ext->data);
+                        size_t len = PACKET_remaining(&ext->data);
+                        
+                        // supported_versions 格式: [长度(1字节)][版本列表(每个2字节)]
+                        if (len < 1) {
+                            break;
+                        }
+                        
+                        unsigned char versions_len = data[0];
+                        if (len < 1 + versions_len) {
+                            break;
+                        }
+                        
+                        // 遍历版本列表，找到最高版本
+                        jafp_data->max_tls_version = 0;
+                        for (size_t i = 1; i + 1 < len; i += 2) {
+                            uint16_t version = (data[i] << 8) | data[i + 1];
+                            if (version > jafp_data->max_tls_version) {
+                                jafp_data->max_tls_version = version;
+                            }
+                        }
+                    }
+                    break;
+            }
+            // ja3按照接收顺序
+            jafp_data->ext_data[ext->received_order] = (uint16_t)ext->type;
+        }
+    }
+    
+    return 0;
+}

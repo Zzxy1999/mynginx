@@ -1742,6 +1742,58 @@ ngx_ssl_set_session(ngx_connection_t *c, ngx_ssl_session_t *session)
 }
 
 
+// ngx_ssl_client_hello_jafp_func client_hello时给openssl的回调函数
+int ngx_ssl_client_hello_jafp_func(SSL *s, int *al, void *arg) {
+    ngx_connection_t *c = arg;
+    if (c == NULL) {
+        return 1;
+    }
+    if (c->ssl == NULL) {
+        return 1;
+    }
+
+    c->ssl->jafp_valid = 0;
+
+    // 先计算长度
+    if (SSL_client_hello_get_ja_data(s, &(c->ssl->jafp_data), 0) == -1) {
+        return 1;
+    }
+
+    // 分别分配空间
+
+    if ((c->ssl->jafp_data.cipher_data = ngx_pcalloc(c->pool, c->ssl->jafp_data.cipher_len)) == NULL) {
+        return 1;
+    }
+
+    if ((c->ssl->jafp_data.ext_data = ngx_pcalloc(c->pool, c->ssl->jafp_data.ext_len * 2)) == NULL) {
+        return 1;
+    }
+
+    if ((c->ssl->jafp_data.groups = ngx_pcalloc(c->pool, c->ssl->jafp_data.groups_len)) == NULL) {
+        return 1;
+    }
+
+    if ((c->ssl->jafp_data.formats = ngx_pcalloc(c->pool, c->ssl->jafp_data.formats_len)) == NULL) {
+        return 1;
+    }
+
+    if ((c->ssl->jafp_data.algorithms = ngx_pcalloc(c->pool, c->ssl->jafp_data.algorithms_len)) == NULL) {
+        return 1;
+    }
+
+    if ((c->ssl->jafp_data.alpn = ngx_pcalloc(c->pool, c->ssl->jafp_data.alpn_len)) == NULL) {
+        return 1;
+    }
+
+    // 填入数据
+    if (SSL_client_hello_get_ja_data(s, &(c->ssl->jafp_data), 1) == -1) {
+        return 1;
+    }
+
+    c->ssl->jafp_valid = 1;
+    return 1;
+}
+
 ngx_int_t
 ngx_ssl_handshake(ngx_connection_t *c)
 {
@@ -1760,6 +1812,8 @@ ngx_ssl_handshake(ngx_connection_t *c)
     }
 
     ngx_ssl_clear_error(c->log);
+
+    SSL_CTX_set_client_hello_cb(c->ssl->session_ctx, ngx_ssl_client_hello_jafp_func, c);
 
     n = SSL_do_handshake(c->ssl->connection);
 

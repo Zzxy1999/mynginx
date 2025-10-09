@@ -1,0 +1,293 @@
+diff --git a/openssl-OpenSSL_1_1_1h/include/openssl/jafp.h b/openssl-OpenSSL_1_1_1h/include/openssl/jafp.h
+new file mode 100644
+index 0000000..7bc023b
+--- /dev/null
++++ b/openssl-OpenSSL_1_1_1h/include/openssl/jafp.h
+@@ -0,0 +1,44 @@
++# ifndef HEADER_JAFP_H
++# define HEADER_JAFP_H
++
++#include <stdio.h>
++#include <stdint.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++typedef struct jafp_origin_data_s {
++    // tls版本
++    uint16_t tls_version;
++    // 最高支持的tls_version，计算ja4时候用到
++    uint16_t max_tls_version;
++    // 指示sni
++    unsigned char sni;
++    // 加密套件
++    uint16_t cipher_len; // 字节数
++    unsigned char *cipher_data;
++    // 扩展
++    uint16_t ext_len; // 注意这里是uin16_t的个数
++    uint16_t *ext_data;
++    // 支持的椭圆曲线 group
++    size_t groups_len;
++    unsigned char *groups;
++    // 支持的椭圆曲线点格式
++    size_t formats_len;
++    unsigned char *formats;
++    // 支持的签名算法
++    size_t algorithms_len;
++    unsigned char *algorithms;
++    // alpn
++    size_t alpn_len;
++    unsigned char *alpn;
++} jafp_origin_data_t;
++
++
++
++#  ifdef  __cplusplus
++}
++#  endif
++
++#endif
+\ No newline at end of file
+diff --git a/openssl-OpenSSL_1_1_1h/include/openssl/ssl.h b/openssl-OpenSSL_1_1_1h/include/openssl/ssl.h
+index fd0c5a9..b0b07cb 100644
+--- a/openssl-OpenSSL_1_1_1h/include/openssl/ssl.h
++++ b/openssl-OpenSSL_1_1_1h/include/openssl/ssl.h
+@@ -30,6 +30,7 @@
+ # include <openssl/symhacks.h>
+ # include <openssl/ct.h>
+ # include <openssl/sslerr.h>
++# include <openssl/jafp.h>
+ 
+ #ifdef  __cplusplus
+ extern "C" {
+@@ -2432,6 +2433,8 @@ void SSL_set_allow_early_data_cb(SSL *s,
+                                  SSL_allow_early_data_cb_fn cb,
+                                  void *arg);
+ 
++int SSL_client_hello_get_ja_data(SSL *s, jafp_origin_data_t *jafp_data, int t);
++
+ # ifdef  __cplusplus
+ }
+ # endif
+diff --git a/openssl-OpenSSL_1_1_1h/include/openssl/tls1.h b/openssl-OpenSSL_1_1_1h/include/openssl/tls1.h
+index 76d9fda..a29114f 100644
+--- a/openssl-OpenSSL_1_1_1h/include/openssl/tls1.h
++++ b/openssl-OpenSSL_1_1_1h/include/openssl/tls1.h
+@@ -131,6 +131,15 @@ extern "C" {
+ /* ExtensionType value from RFC7627 */
+ # define TLSEXT_TYPE_extended_master_secret      23
+ 
++/* ExtensionType value from RFC6961 */
++# define TLSEXT_TYPE_status_request_v2           17
++/* [draft-ietf-tls-certificate-compression] */
++# define TLSEXT_TYPE_compress_certificate        27
++/* ExtensionType value from RFC8449 */
++# define TLSEXT_TYPE_record_size_limit           28
++/* ExtensionType value from RFC7639 */
++# define TLSEXT_TYPE_application_settings        17513
++
+ /* ExtensionType value from RFC4507 */
+ # define TLSEXT_TYPE_session_ticket              35
+ 
+diff --git a/openssl-OpenSSL_1_1_1h/ssl/ssl_lib.c b/openssl-OpenSSL_1_1_1h/ssl/ssl_lib.c
+index b1df374..becceb9 100644
+--- a/openssl-OpenSSL_1_1_1h/ssl/ssl_lib.c
++++ b/openssl-OpenSSL_1_1_1h/ssl/ssl_lib.c
+@@ -5636,3 +5636,138 @@ void SSL_set_allow_early_data_cb(SSL *s,
+     s->allow_early_data_cb = cb;
+     s->allow_early_data_cb_data = arg;
+ }
++
++// SSL_client_hello_get_ja_data ssl侧计算需要分配的空间长度、计算数据
++// t = 0为计算长度，t = 1为填入数据
++int SSL_client_hello_get_ja_data(SSL *s, jafp_origin_data_t *jafp_data, int t) {
++    RAW_EXTENSION *ext;
++    size_t i, num;
++    if (s->clienthello == NULL || jafp_data == NULL){
++        return -1;
++    }
++
++    /* 仅计算长度 */
++    if (t == 0) {
++        jafp_data->cipher_len = PACKET_remaining(&s->clienthello->ciphersuites);
++        num = 0; // 扩展类型个数
++        for (i = 0; i < s->clienthello->pre_proc_exts_len; i++) {
++            ext = s->clienthello->pre_proc_exts + i;
++            if (ext->present) {
++                switch (ext->type) {
++                    case TLSEXT_TYPE_supported_groups:
++                        jafp_data->groups_len = PACKET_remaining(&ext->data);
++                        break;
++                    case TLSEXT_TYPE_ec_point_formats:
++                        jafp_data->formats_len = PACKET_remaining(&ext->data);
++                        break;
++                    case TLSEXT_TYPE_signature_algorithms:
++                        jafp_data->algorithms_len = PACKET_remaining(&ext->data);
++                        break;
++                    case TLSEXT_TYPE_application_layer_protocol_negotiation:
++                        jafp_data->alpn_len = PACKET_remaining(&ext->data);
++                        break;
++                }
++                ++num;
++            }
++        }
++        jafp_data->ext_len = num;
++        return 0;
++    }
++
++    /* 填入数据 */ 
++
++    // tls 版本
++    jafp_data->tls_version = (uint16_t)s->clienthello->legacy_version;
++
++    // sni预填
++    jafp_data->sni = 'i';
++
++    // 加密套件
++    if (jafp_data->cipher_len != PACKET_remaining(&s->clienthello->ciphersuites) ||
++        jafp_data->cipher_data == NULL) {
++        return -1;
++    } else {
++        memcpy(jafp_data->cipher_data, PACKET_data(&s->clienthello->ciphersuites), jafp_data->cipher_len);
++    }
++    
++    // 开始遍历扩展
++    for (i = 0; i < s->clienthello->pre_proc_exts_len; i++) {
++        ext = s->clienthello->pre_proc_exts + i;
++        if (ext->present) {
++            if (ext->received_order >= num)
++                break;
++            switch (ext->type) {
++                // groups
++                case TLSEXT_TYPE_supported_groups:
++                    if (jafp_data->groups_len != PACKET_remaining(&ext->data) ||
++                        jafp_data->groups == NULL) {
++                        return -1;
++                    } else {
++                        memcpy(jafp_data->groups, PACKET_data(&ext->data), jafp_data->groups_len);
++                    }
++                    break;
++                // 支持的椭圆曲线点格式
++                case TLSEXT_TYPE_ec_point_formats:
++                    if (jafp_data->formats_len != PACKET_remaining(&ext->data) ||
++                        jafp_data->formats == NULL) {
++                        return -1;
++                    } else {
++                        memcpy(jafp_data->formats, PACKET_data(&ext->data), jafp_data->formats_len);
++                    }
++                    break;
++                // 支持的签名算法
++                case TLSEXT_TYPE_signature_algorithms:
++                    if (jafp_data->algorithms_len != PACKET_remaining(&ext->data) ||
++                        jafp_data->algorithms == NULL) {
++                        return -1;
++                    } else {
++                        memcpy(jafp_data->algorithms, PACKET_data(&ext->data), jafp_data->algorithms_len);
++                    }
++                    break;
++                // alpn
++                case TLSEXT_TYPE_application_layer_protocol_negotiation:
++                    if (jafp_data->alpn_len != PACKET_remaining(&ext->data) ||
++                        jafp_data->alpn == NULL) {
++                        return -1;
++                    } else {
++                        memcpy(jafp_data->alpn, PACKET_data(&ext->data), jafp_data->alpn_len);
++                    }
++                    break;
++                // server_name字段用于判断sni
++                case TLSEXT_TYPE_server_name:
++                    jafp_data->sni = 'd';
++                    break;
++                // 支持的最高版本
++                case TLSEXT_TYPE_supported_versions:
++                    {
++                        const unsigned char *data = PACKET_data(&ext->data);
++                        size_t len = PACKET_remaining(&ext->data);
++                        
++                        // supported_versions 格式: [长度(1字节)][版本列表(每个2字节)]
++                        if (len < 1) {
++                            break;
++                        }
++                        
++                        unsigned char versions_len = data[0];
++                        if (len < 1 + versions_len) {
++                            break;
++                        }
++                        
++                        // 遍历版本列表，找到最高版本
++                        jafp_data->max_tls_version = 0;
++                        for (size_t i = 1; i + 1 < len; i += 2) {
++                            uint16_t version = (data[i] << 8) | data[i + 1];
++                            if (version > jafp_data->max_tls_version) {
++                                jafp_data->max_tls_version = version;
++                            }
++                        }
++                    }
++                    break;
++            }
++            // ja3按照接收顺序
++            jafp_data->ext_data[ext->received_order] = (uint16_t)ext->type;
++        }
++    }
++    
++    return 0;
++}
+diff --git a/openssl-OpenSSL_1_1_1h/ssl/ssl_local.h b/openssl-OpenSSL_1_1_1h/ssl/ssl_local.h
+index 8ddbde7..dd8d3db 100644
+--- a/openssl-OpenSSL_1_1_1h/ssl/ssl_local.h
++++ b/openssl-OpenSSL_1_1_1h/ssl/ssl_local.h
+@@ -716,6 +716,10 @@ typedef enum tlsext_index_en {
+     TLSEXT_IDX_early_data,
+     TLSEXT_IDX_certificate_authorities,
+     TLSEXT_IDX_padding,
++    TLSEXT_IDX_status_request_v2,
++    TLSEXT_IDX_compress_certificate,
++    TLSEXT_IDX_record_size_limit,
++    TLSEXT_IDX_application_settings,
+     TLSEXT_IDX_psk,
+     /* Dummy index - must always be the last entry */
+     TLSEXT_IDX_num_builtins
+diff --git a/openssl-OpenSSL_1_1_1h/ssl/statem/extensions.c b/openssl-OpenSSL_1_1_1h/ssl/statem/extensions.c
+index c785ab7..ee504de 100644
+--- a/openssl-OpenSSL_1_1_1h/ssl/statem/extensions.c
++++ b/openssl-OpenSSL_1_1_1h/ssl/statem/extensions.c
+@@ -373,6 +373,38 @@ static const EXTENSION_DEFINITION ext_defs[] = {
+         tls_construct_certificate_authorities,
+         tls_construct_certificate_authorities, NULL,
+     },
++    {
++        TLSEXT_TYPE_status_request_v2,
++        SSL_EXT_CLIENT_HELLO,
++        NULL,
++        NULL, NULL,
++        NULL,
++        NULL, NULL,
++    },
++    {
++        TLSEXT_TYPE_compress_certificate,
++        SSL_EXT_CLIENT_HELLO,
++        NULL,
++        NULL, NULL,
++        NULL,
++        NULL, NULL,
++    },
++    {
++        TLSEXT_TYPE_record_size_limit,
++        SSL_EXT_CLIENT_HELLO,
++        NULL,
++        NULL, NULL,
++        NULL,
++        NULL, NULL,
++    },
++    {
++        TLSEXT_TYPE_application_settings,
++        SSL_EXT_CLIENT_HELLO,
++        NULL,
++        NULL, NULL,
++        NULL,
++        NULL, NULL,
++    },
+     {
+         /* Must be immediately before pre_shared_key */
+         TLSEXT_TYPE_padding,

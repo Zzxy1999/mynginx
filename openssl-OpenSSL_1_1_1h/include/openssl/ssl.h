@@ -30,6 +30,7 @@
 # include <openssl/symhacks.h>
 # include <openssl/ct.h>
 # include <openssl/sslerr.h>
+# include <openssl/jafp.h>
 
 #ifdef  __cplusplus
 extern "C" {
@@ -2431,6 +2432,8 @@ void SSL_CTX_set_allow_early_data_cb(SSL_CTX *ctx,
 void SSL_set_allow_early_data_cb(SSL *s,
                                  SSL_allow_early_data_cb_fn cb,
                                  void *arg);
+
+int SSL_client_hello_get_ja_data(SSL *s, jafp_origin_data_t *jafp_data, int t);
 
 # ifdef  __cplusplus
 }
