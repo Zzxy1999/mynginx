@@ -2,6 +2,8 @@
 # Nginx Start Script
 # Author: GitHub Copilot
 
+sudo pkill nginx
+
 NGINX_DIR="/data/home/jessexyzhu/mynginx"
 NGINX_BIN="$NGINX_DIR/nginx-1.20.2/objs/nginx"
 NGINX_CONF="$NGINX_DIR/nginx.conf"

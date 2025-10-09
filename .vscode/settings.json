@@ -1,6 +1,11 @@
 {
     "files.associations": {
         "ngx_config.h": "c",
-        "ngx_posix_config.h": "c"
+        "ngx_posix_config.h": "c",
+        "ngx_core.h": "c",
+        "ngx_md5.h": "c",
+        "sha.h": "c",
+        "nginx_http_fp.h": "c",
+        "random": "cpp"
     }
 }

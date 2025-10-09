@@ -6,13 +6,14 @@ NGINX_VERSION = 1.20.2
 NGINX_DIR = nginx-$(NGINX_VERSION)
 OPENSSL_DIR = openssl-OpenSSL_1_1_1h
 OPENSSL_BUILD_DIR = $(PWD)/openssl-build
+THIRD_MODULE_DIR = $(PWD)/third-module
 
 # 安装目录
 PREFIX = /usr/local/nginx
 
 # 编译器选项
 CC = gcc
-CFLAGS = -O2 -g
+CFLAGS = -O0 -g
 MAKE_JOBS = $(shell nproc)
 
 # 默认目标
@@ -47,14 +48,15 @@ check-dirs:
 
 # 编译 OpenSSL
 openssl: check-dirs
-	@echo "=== Building OpenSSL ==="
+	@echo "=== Building OpenSSL with debug symbols ==="
 	cd $(OPENSSL_DIR) && \
 	./Configure linux-x86_64 \
 		--prefix=$(OPENSSL_BUILD_DIR) \
 		--openssldir=$(OPENSSL_BUILD_DIR)/ssl \
 		no-shared \
 		no-zlib \
-		-fPIC
+		-fPIC \
+		-O0 -g3 -ggdb
 	cd $(OPENSSL_DIR) && \
 	make -j$(MAKE_JOBS) && \
 	make install_sw
@@ -108,6 +110,8 @@ nginx: openssl
 		--with-file-aio \
 		--with-http_v2_module \
 		--with-openssl=$(PWD)/$(OPENSSL_DIR) \
+		--with-openssl-opt="no-zlib -O0 -g3 -ggdb" \
+		--add-module=$(THIRD_MODULE_DIR) \
 		--with-cc-opt="$(CFLAGS) -I$(OPENSSL_BUILD_DIR)/include" \
 		--with-ld-opt="-L$(OPENSSL_BUILD_DIR)/lib"
 	cd $(NGINX_DIR) && \
